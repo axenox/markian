@@ -8,7 +8,7 @@ import type { State as MarkdownState, Info } from 'mdast-util-to-markdown';
 import Papa from 'papaparse';
 import { CellSelection, Fragment, Slice, TableMap, selectedRect } from './prose';
 import { baseKeymap, history, keymap, InputRule, inputRules, Plugin, PluginKey, Decoration, DecorationSet, TextSelection, closeHistory, goToNextCell, splitBlockAs, splitListItem, liftListItem, redo, undo, EditorState, type EditorView, type ProseNode } from './prose';
-import { equivalentMarkdown, markdownDifferences, parseMarkdown, safeUrl, quoteMarker } from '../render/markdown';
+import { cleanupMarkdownEscapes, equivalentMarkdown, markdownDifferences, parseMarkdown, safeUrl, quoteMarker } from '../render/markdown';
 import type { StructuralNode, SearchOptions, SearchMatch, InlineHtmlTag } from '../types';
 import { findMatches } from '../search';
 import { colorSyntax, type TextColor } from '../render/colors';
@@ -67,6 +67,7 @@ export async function createVisual(
   renderCode?: (code: string, language: string, element: HTMLElement, position: () => number | undefined, topLevel: boolean) => (() => void) | undefined,
   allowedHtml: readonly InlineHtmlTag[] = [],
   tabWidth = 4,
+  cleanupEscapes = true,
 ): Promise<VisualEngine> {
   let editor: Editor;
   let replacing = false;
@@ -131,7 +132,8 @@ export async function createVisual(
   };
   const renderedCodeBlocks = new WeakSet<Node>();
   const serialize = (node: ProseNode): string => {
-    const markdown = editor.action(ctx => ctx.get(serializerCtx)(node)).replace(/\r\n?/g, '\n');
+    const serialized = editor.action(ctx => ctx.get(serializerCtx)(node)).replace(/\r\n?/g, '\n');
+    const markdown = cleanupEscapes ? cleanupMarkdownEscapes(serialized, allowedHtml) : serialized;
     if (finalNewline) return markdown || '\n';
     return markdown.endsWith('\n') ? markdown.slice(0, -1) : markdown;
   };

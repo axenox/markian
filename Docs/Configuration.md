@@ -21,6 +21,7 @@ This JSON is the default declarative configuration with an empty required docume
   "readOnly": false,
   "disabled": false,
   "softbreaks": false,
+  "cleanupEscapes": true,
   "tabWidth": 4,
   "label": "EDITOR.LABEL",
   "toolbar": [
@@ -65,6 +66,7 @@ This JSON is the default declarative configuration with an empty required docume
 | `readOnly`          | `false`                                         | Block user edits while retaining selection, navigation, copying, search, Help, and fullscreen.                                                                                               |
 | `disabled`          | `false`                                         | Also block user edits without making the editor inert or changing native textarea disabled/submission semantics.                                                                             |
 | `softbreaks`        | `false`                                         | Display ordinary soft line breaks as hard breaks in Preview/Help without rewriting source or code fences.                                                                                    |
+| `cleanupEscapes` | `true` | Remove unnecessary backslashes before ASCII punctuation when Visual view serializes prose, only when the parsed Markdown remains unchanged. Set to `false` to retain the standard serializer's defensive escapes. Source editing, viewer input, code, raw HTML, front matter, link destinations and titles remain untouched. |
 | `tabWidth` | `4` | Integer 1-8. Space-based tab stops for Visual code blocks, Source, and Code/Mermaid workspaces. Source handles and the Code extension can override this width locally. Existing tabs remain unchanged until their indentation is edited; incoming code tabs expand to spaces. |
 | `label`             | Translation of `EDITOR.LABEL` (`"Markdown editor"` in English) | Accessible editor-region name; literal text or an uppercase dotted translation key. |
 | `toolbar`           | Layout above                                    | Ordered recursive entries. `[]` removes pinned document controls. Layout controls visibility, not permissions.                                                                               |

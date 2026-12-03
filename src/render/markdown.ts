@@ -5,7 +5,7 @@ import remarkFrontmatter from 'remark-frontmatter';
 import remarkRehype from 'remark-rehype';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
-import type { Root, RootContent } from 'mdast';
+import type { Definition, Root, RootContent } from 'mdast';
 import type { State as HastState } from 'mdast-util-to-hast';
 import type { Element as HastElement, Root as HastRoot, RootContent as HastContent } from 'hast';
 import { colorSyntax, type TextColor } from './colors';
@@ -41,6 +41,125 @@ function canonical(value: unknown): unknown {
 
 export function equivalentMarkdown(first: string, second: string, allowedHtml: readonly InlineHtmlTag[] = []): boolean {
   return JSON.stringify(canonical(parseMarkdown(first.replace(/\r\n?/g, '\n'), allowedHtml))) === JSON.stringify(canonical(parseMarkdown(second.replace(/\r\n?/g, '\n'), allowedHtml)));
+}
+
+/**
+ * Removes punctuation escapes from prose only when the parsed Markdown remains unchanged.
+ * Code, HTML, front matter, destinations and titles are not text nodes and remain literal.
+ */
+export function cleanupMarkdownEscapes(markdown: string, allowedHtml: readonly InlineHtmlTag[] = []): string {
+  validateMarkdown(markdown);
+  if (!markdown.includes('\\')) return markdown;
+  const tree = parseMarkdown(markdown, allowedHtml);
+  // References elsewhere in the document can make an otherwise plain bracket sequence a link.
+  const definitions: Definition[] = [];
+  const visitNodes = (node: Root | RootContent, callback: (node: RootContent) => void): void => {
+    if (node.type !== 'root') callback(node);
+    if ('children' in node) node.children.forEach(child => visitNodes(child as RootContent, callback));
+  };
+  visitNodes(tree, node => { if (node.type === 'definition') definitions.push(node); });
+  const edits: { start: number; end: number; value: string }[] = [];
+  const entities = new Map<string, boolean>();
+  for (const block of tree.children) {
+    const start = block.position?.start.offset;
+    const end = block.position?.end.offset;
+    if (start === undefined || end === undefined) continue;
+    const candidates: number[] = [];
+    visitNodes(block, node => {
+      const from = node.position?.start.offset;
+      const to = node.position?.end.offset;
+      if (node.type === 'text' && from !== undefined && to !== undefined) {
+        for (const match of markdown.slice(from, to).matchAll(/\\+(?:[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e])?/g)) {
+          const length = match[0].match(/^\\+/)![0].length;
+          // A run can lose at most one slash without changing its literal backslash count.
+          if (length % 2 === 1 && match[0].length === length) continue;
+          const offset = from + match.index + length - 1;
+          const entity = markdown.slice(offset + 1, to).match(/^&(?:#(?:[xX][\da-fA-F]+|\d+)|[a-zA-Z][a-zA-Z0-9]*);/)?.[0];
+          if (entity) {
+            if (!entities.has(entity)) entities.set(entity, !equivalentMarkdown('\\' + entity, entity, allowedHtml));
+            if (entities.get(entity)) continue;
+          }
+          candidates.push(offset - start);
+        }
+      }
+    });
+    if (!candidates.length) continue;
+    const source = markdown.slice(start, end);
+    const externalDefinitions = definitions.filter(node => (node.position?.start.offset ?? start) < start || (node.position?.end.offset ?? end) > end);
+    // Reference identifiers are raw Markdown, unlike decoded labels; targets do not affect recognition.
+    const context = externalDefinitions.length ? '\n\n' + externalDefinitions.map(node => `[${node.identifier}]: /escape-context`).join('\n') : '';
+    const original = parseMarkdown(source + context, allowedHtml);
+    const expected = JSON.stringify(canonical(original));
+    const constructs = new Set<string>();
+    visitNodes(original, node => constructs.add(`${node.type}:${node.position?.start.offset}`));
+    let removed = new Set<number>();
+    let cleaned = source;
+    const attempt = (offsets: readonly number[]): void => {
+      const proposed = new Set([...removed, ...offsets]);
+      let previous = 0;
+      const parts: string[] = [];
+      for (const offset of candidates) {
+        if (!proposed.has(offset)) continue;
+        parts.push(source.slice(previous, offset));
+        previous = offset + 1;
+      }
+      parts.push(source.slice(previous));
+      const value = parts.join('');
+      const parsed = parseMarkdown(value + context, allowedHtml);
+      if (JSON.stringify(canonical(parsed)) === expected) {
+        removed = proposed;
+        cleaned = value;
+        return;
+      }
+      // Restore one escape per newly introduced construct in parallel, rather than reparsing per character.
+      const deleted = candidates.filter(offset => proposed.has(offset));
+      const originalOffset = (offset: number): number => {
+        let low = 0;
+        let high = deleted.length;
+        while (low < high) {
+          const middle = Math.floor((low + high) / 2);
+          if (deleted[middle] - middle <= offset) low = middle + 1;
+          else high = middle;
+        }
+        return offset + low;
+      };
+      const blockers = new Set<number>();
+      const added = new Set(offsets);
+      visitNodes(parsed, node => {
+        const from = node.position?.start.offset;
+        const to = node.position?.end.offset;
+        if (from === undefined || to === undefined || ['text', 'paragraph'].includes(node.type)) return;
+        const originalStart = originalOffset(from);
+        if (constructs.has(`${node.type}:${originalStart}`)) return;
+        const originalEnd = originalOffset(to);
+        const blocker = deleted.find(offset => offset >= originalStart - 1 && offset < originalEnd && added.has(offset));
+        if (blocker !== undefined) blockers.add(blocker);
+      });
+      if (blockers.size) {
+        const remaining = offsets.filter(offset => !blockers.has(offset));
+        if (remaining.length) attempt(remaining);
+      } else if (offsets.length > 1) {
+        const middle = Math.floor(offsets.length / 2);
+        attempt(offsets.slice(0, middle));
+        attempt(offsets.slice(middle));
+      }
+    };
+    // Ordinary over-escaped prose needs one comparison; split only batches that introduce syntax.
+    attempt(candidates);
+    if (removed.size) edits.push({ start, end, value: cleaned });
+  }
+  let previous = 0;
+  const parts: string[] = [];
+  for (const edit of edits) {
+    parts.push(markdown.slice(previous, edit.start), edit.value);
+    previous = edit.end;
+  }
+  parts.push(markdown.slice(previous));
+  const cleaned = parts.join('');
+  if (edits.length && JSON.stringify(canonical(parseMarkdown(cleaned, allowedHtml))) !== JSON.stringify(canonical(tree))) {
+    throw new Error('Escape cleanup changed the Markdown document structure.');
+  }
+  return cleaned;
 }
 
 export function markdownDifferences(first: string, second: string): string[] {

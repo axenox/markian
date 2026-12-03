@@ -182,6 +182,7 @@ export interface EditorOptions {
   readOnly?: boolean;
   disabled?: boolean;
   softbreaks?: boolean;
+  cleanupEscapes?: boolean;
   tabWidth?: number;
   label?: string;
   toolbar?: readonly ToolbarEntry[];

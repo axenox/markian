@@ -1351,6 +1351,47 @@ for (const ending of ['', '\n']) test(`visual editing and undo preserve ${ending
   expect(await page.evaluate(() => editor.get())).toBe(ending);
 });
 
+test('visual escape cleanup defaults on, supports opt-out and preserves raw source', async ({ page }) => {
+  const source = String.raw`\[#\~input:UID#] a \~ b \! end`;
+  await page.evaluate(async source => {
+    window.escapeEditors = [];
+    for (const cleanupEscapes of [undefined, false]) {
+      const host = document.createElement('div');
+      host.style.height = '250px';
+      document.querySelector('main').prepend(host);
+      const instance = Markian.create(host, { markdown: source, cleanupEscapes });
+      instance.element.id = `escape-editor-${escapeEditors.length}`;
+      escapeEditors.push(instance);
+    }
+    await Promise.all(escapeEditors.map(instance => instance.ready));
+  }, source);
+  for (const index of [0, 1]) {
+    const prose = page.locator(`#escape-editor-${index} .ProseMirror`);
+    await prose.locator('p').click();
+    await page.keyboard.press('End');
+    await page.keyboard.type(' edited');
+  }
+  const values = await page.evaluate(() => escapeEditors.map(instance => instance.get()));
+  expect(values[0]).toBe('[#~input:UID#] a ~ b ! end edited');
+  expect(values[1]).toContain(String.raw`\[#\~input:UID#]`);
+  expect(values[1]).toContain(String.raw`\~`);
+  expect(equivalentMarkdown(values[0], values[1])).toBe(true);
+  await page.evaluate(source => {
+    escapeEditors[0].setMode('raw');
+    escapeEditors[0].set(source);
+  }, source);
+  expect(await page.evaluate(() => escapeEditors[0].get())).toBe(source);
+  expect(await page.evaluate(() => {
+    const host = document.createElement('div');
+    try {
+      Markian.create(host, { markdown: '', cleanupEscapes: 'yes' });
+      return false;
+    } catch (error) { return error instanceof TypeError && error.message.includes('cleanupEscapes'); }
+  })).toBe(true);
+  await page.evaluate(() => escapeEditors.forEach(instance => instance.destroy()));
+  expect(browserErrors.get(page)).toEqual([]);
+});
+
 test('visual list normalization uses hyphens without changing ordered lists or code', async ({ page }) => {
   await page.evaluate(() => editor.set('* First\n  * Nested\n* [ ] Task\n\n3. Ordered\n4. Next\n\n```text\n* literal\n```\n'));
   const root = page.locator('[data-markian]').first();

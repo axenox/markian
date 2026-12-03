@@ -219,11 +219,11 @@
       "bytes": 17314
     },
     "markian.min.js": {
-      "sha256": "033d7cba8568d81fcadd8087754cb7a1adb41d8d112712462252f056dcb4b856",
-      "bytes": 1028832
+      "sha256": "cf20155c13956f2c839d45e5711e3d36ab9a4f9aee329155400841b53622f081",
+      "bytes": 1031006
     },
     "sizes.json": {
-      "sha256": "5b813c6e704909bcee5a70bb4c63a025b8cfa5a6c1ec7b94142fa5e21db17593",
+      "sha256": "fcef9d9ad751174381ca890a00dd90a27388b6792ae7e79488d75b1a8af7dd3c",
       "bytes": 3348
     },
     "types/browser.d.ts": {
@@ -263,8 +263,8 @@
       "bytes": 329
     },
     "types/engines/visual.d.ts": {
-      "sha256": "e084fe5052e1ff5b2800c6d8076c43b18df8ef9395aa52fafa78506ed28d917a",
-      "bytes": 1212
+      "sha256": "2933e7307e4c4d289b7e6084573ce8812cd2045b7bbd0f1c113b6b921533a8a0",
+      "bytes": 1238
     },
     "types/extensions/code-language.d.ts": {
       "sha256": "9b5520498bdcc6e520f815a92acb48f4fac826943f271582850aa29fd63211b1",
@@ -315,8 +315,8 @@
       "bytes": 692
     },
     "types/render/markdown.d.ts": {
-      "sha256": "62fab481c03579a55cd99aa03de542cec98d3a99ec511338ca3189a9365f0f32",
-      "bytes": 1012
+      "sha256": "21a472b043beefb199f73e946da02204e01fdfe1366c9a1566e20eb694371345",
+      "bytes": 1317
     },
     "types/render/template-styles.d.ts": {
       "sha256": "a3c5856cfd6c77f38864167cc1b4a86a32e907cfe37193a91d7a38024f72f280",
@@ -339,8 +339,8 @@
       "bytes": 767
     },
     "types/types.d.ts": {
-      "sha256": "a332d94b93989bf2b336edcb345a038fbed04468f95b92a9835c88a8a8ec72c5",
-      "bytes": 8998
+      "sha256": "42b1cfedc61b830fcaf5d05c65dfcff07a486b10ae08fa7554314afb4001c88a",
+      "bytes": 9028
     },
     "types/ui/controls.d.ts": {
       "sha256": "2237e2eab3d1de379a71d19cd7c06417e335a1beaa52b4a085622563e8b0e66a",

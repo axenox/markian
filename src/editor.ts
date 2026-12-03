@@ -97,7 +97,7 @@ export class EditorInstance implements MarkianInstance {
     this.options = options;
     this.cssUrls = stylesheetUrls(options, host.ownerDocument);
     for (const [name, callback] of Object.entries(options)) if (name.startsWith('on') && callback !== undefined && typeof callback !== 'function') throw new TypeError(`${name} must be a callback function.`);
-    for (const name of ['readOnly', 'disabled', 'softbreaks', 'allowTextColors', 'sidebarVisible'] as const) if (options[name] !== undefined && typeof options[name] !== 'boolean') throw new TypeError(`${name} must be a boolean.`);
+    for (const name of ['readOnly', 'disabled', 'softbreaks', 'cleanupEscapes', 'allowTextColors', 'sidebarVisible'] as const) if (options[name] !== undefined && typeof options[name] !== 'boolean') throw new TypeError(`${name} must be a boolean.`);
     if (options.toolbar !== undefined) validateToolbar(options.toolbar);
     if (options.tabWidth !== undefined && (!Number.isInteger(options.tabWidth) || options.tabWidth < 1 || options.tabWidth > 8)) throw new TypeError('tabWidth must be an integer from 1 to 8.');
     if (options.floatingToolbar !== undefined && (!Array.isArray(options.floatingToolbar) || options.floatingToolbar.some(id => typeof id !== 'string'))) throw new TypeError('floatingToolbar must be an array of command IDs.');
@@ -370,7 +370,7 @@ export class EditorInstance implements MarkianInstance {
       }, delete: () => {
         try { this.deleteCodeBlock(position()); } catch (error) { this.report(error); }
       } } : undefined);
-    }, this.options.allowedHtml, this.options.tabWidth ?? 4);
+    }, this.options.allowedHtml, this.options.tabWidth ?? 4, this.options.cleanupEscapes ?? true);
     if (this.destroyed) { await visual.destroy(); throw new Error('Editor destroyed during initialization.'); }
     this.visual = visual;
     this.cleanups.push(installMentions(this, visual.view, this.options, error => this.report(error), match => this.emit('tag-click', 'user', undefined, { rule: match.rule, value: match.value, destination: match.destination })));

@@ -71,6 +71,8 @@ Rich HTML from other editors can only retain formatting supported by Markian's M
 
 Rendering also depends on the receiving Markdown implementation. For example, tables and task lists require compatible Markdown extensions, and a Mermaid fence requires a renderer. Markian does not save generated preview HTML in place of Markdown.
 
+Visual editing normally saves prose with unnecessary punctuation escapes removed. For example, `\[#\~input:UID#]` can become `[#~input:UID#]`, while escapes required to keep literal formatting or links remain. Cleanup preserves Markian's CommonMark/GFM parse, including document-wide link references; it does not promise the same interpretation in every Markdown dialect. Code, HTML, front matter, link destinations and titles are not cleaned. Source view retains literal source. Set [`cleanupEscapes`](Configuration.md#editor-options) to `false` to keep the standard serializer's defensive escapes. Opening a document alone does not rewrite its stored source.
+
 ### Alert Quotes
 
 The Quote menu offers Note, Tip, Important, Warning and Caution using GitHub-style markers. Toolbar insertion saves an unescaped marker on its own line, followed by the quoted body, without an extra Markdown hard-break marker:

@@ -76,6 +76,7 @@ See the [extension guides](Extensions/index.md) for extension setup, usage and p
 Markdown is the public content format. Rendered HTML and engine documents are internal representations, not persistence formats.
 
 - Accepted visual output uses LF line endings and `-` for unordered/task markers. It preserves whether the accepted document ended with a newline; meaningful spaces and hard breaks are not trimmed.
+- Visual serialization removes unnecessary punctuation escapes by default (`cleanupEscapes: true`). The shared Markdown policy compares parsed content before accepting prose changes; code and opaque content are excluded. Hosts can retain defensive serializer escapes with `false`. Raw editing and viewer input stay literal.
 - Visual import compares semantic Markdown trees. On initial incompatibility, exact source remains available in Source view with a diagnostic. Failed later imports retain the previous value or pending source. Diagnostics show up to five bounded structural differences and original node line locations.
 - Visual plain-text Markdown paste uses the same safety and compatibility checks before inserting document structure in one undoable edit. Code destinations retain literal text. Clipboard precedence and limits are described in [interoperability](Interoperability.md).
 - Raw editing retains literal source, including unfinished syntax. The viewer always retains exact supplied source.
