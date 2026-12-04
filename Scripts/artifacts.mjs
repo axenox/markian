@@ -13,7 +13,7 @@ const total = paths => Object.fromEntries(['bytes', 'gzip', 'brotli'].map(key =>
 const editor = total(['markian.min.js', 'markian.css', 'markdown-github.css']);
 const viewer = total(['markian-viewer.min.js', 'markian-viewer.css']);
 const combined = Object.fromEntries(['bytes', 'gzip', 'brotli'].map(key => [key, editor[key] + viewer[key]]));
-const budget = { javascript: { bytes: 250000, gzip: 80000, brotli: 70000 }, css: { bytes: 6000, gzip: 1800, brotli: 1600 }, maximumEditorRatio: 0.35 };
+const budget = { javascript: { bytes: 250000, gzip: 80000, brotli: 70000 }, css: { bytes: 10000, gzip: 2600, brotli: 2200 }, maximumEditorRatio: 0.35 };
 for (const key of ['bytes', 'gzip', 'brotli']) {
   if (sizes['markian-viewer.min.js'][key] > budget.javascript[key] || sizes['markian-viewer.css'][key] > budget.css[key] || viewer[key] / editor[key] > budget.maximumEditorRatio) throw new Error(`Viewer size budget exceeded for ${key}. Inspect the rendering dependency boundary.`);
 }

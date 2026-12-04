@@ -1,5 +1,6 @@
 @import './render/content.css';
 @import './render/alerts.css';
+@import './controls.css';
 
 .markian-viewer, .markian-viewer * { box-sizing: border-box; }
 
@@ -34,3 +35,18 @@
 .markian-viewer .markian-document :focus-visible { outline: 2px solid var(--markian-accent); outline-offset: 3px; }
 .markian-viewer .markian-rendered-fence { max-width: 100%; overflow: auto; }
 .markian-viewer .markian-rendered-fence svg { display: block; max-width: 100%; height: auto; }
+.markian-viewer-fence { position: relative; min-width: 0; }
+.markian-viewer .markian-document > .markian-viewer-fence:first-child > pre { margin-top: 0; }
+.markian-viewer-fence > .markian-viewer-fence-controls { top: 4px; right: 4px; max-width: calc(100% - 8px); opacity: 0; pointer-events: none; }
+.markian-viewer-fence:hover > .markian-viewer-fence-controls, .markian-viewer-fence:focus-within > .markian-viewer-fence-controls, .markian-viewer-fence.markian-fullscreen > .markian-viewer-fence-controls { opacity: 1; pointer-events: auto; }
+.markian-viewer-fence[data-diagram] { min-height: 48px; }
+.markian-viewer-fence[data-diagram] > .markian-rendered-fence { min-height: 48px; max-height: 480px; overflow: auto; }
+.markian-viewer-fence.markian-fullscreen { display: flex; flex-direction: column; margin: 0; padding: 0; border: 1px solid var(--markian-line); border-radius: 6px; background: var(--markian-surface); color: var(--markian-text); }
+.markian-viewer-fence.markian-fullscreen > .markian-rendered-fence { flex: 1; min-height: 0; max-height: none; }
+@container (max-width: 480px) {
+  .markian-viewer-fence[data-diagram], .markian-viewer-fence[data-diagram] > .markian-rendered-fence { min-height: 58px; }
+  .markian-viewer-fence.markian-fullscreen > .markian-rendered-fence { min-height: 0; }
+}
+@media (hover: none) {
+  .markian-viewer-fence > .markian-viewer-fence-controls { opacity: 1; pointer-events: auto; }
+}

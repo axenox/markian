@@ -1,3 +1,4 @@
+/** Shared static icons and accessible buttons for editor and viewer controls. */
 import DOMPurify from 'dompurify';
 import { mdiFormatBold, mdiFormatItalic, mdiCodeTags, mdiUndo, mdiRedo, mdiLanguageMarkdownOutline, mdiEyeOutline, mdiHelpCircleOutline, mdiArrowLeft, mdiContentCopy, mdiFullscreen, mdiFullscreenExit, mdiCodeBraces, mdiFormatHeader1, mdiFormatHeader2, mdiFormatHeader3, mdiFormatHeader4, mdiFormatHeader5, mdiFormatHeader6, mdiFormatListBulleted, mdiFormatQuoteClose, mdiFormatStrikethrough, mdiFormatListNumbered, mdiFormatIndentIncrease, mdiFormatIndentDecrease, mdiCheckboxMarkedOutline, mdiMinus, mdiEraser, mdiLinkVariant, mdiLinkVariantOff, mdiImageOutline, mdiTable, mdiMagnify, mdiClose, mdiChevronUp, mdiChevronDown, mdiDotsHorizontal, mdiFormatListText } from '@mdi/js';
 import { mdiFormatColorFill, mdiFormatTextbox, mdiFormatText, mdiButtonPointer, mdiDockRight } from '@mdi/js';
@@ -66,19 +67,23 @@ function svgIcon(document: Document, source: string): SVGElement {
 }
 
 export function commandButton(document: Document, label: string, icon: string | undefined, action: () => void): HTMLButtonElement {
+  return iconButton(document, label, icon?.trimStart().startsWith('<') ? icon : icons[icon ?? ''], action, icon === 'replace' || icon === 'replaceAll' ? '0 0 16 16' : '0 0 24 24');
+}
+
+/** Allows small entry points to bundle only the icon paths they use. */
+export function iconButton(document: Document, label: string, icon: string | undefined, action: () => void, viewBox = '0 0 24 24'): HTMLButtonElement {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'markian-button';
   button.title = label;
   button.setAttribute('aria-label', label);
-  const path = icons[icon ?? ''];
   if (icon?.trimStart().startsWith('<')) button.append(svgIcon(document, icon));
-  else if (path) {
+  else if (icon) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', icon === 'replace' || icon === 'replaceAll' ? '0 0 16 16' : '0 0 24 24');
+    svg.setAttribute('viewBox', viewBox);
     svg.setAttribute('aria-hidden', 'true');
     const shape = document.createElementNS(svg.namespaceURI, 'path');
-    shape.setAttribute('d', path);
+    shape.setAttribute('d', icon);
     svg.append(shape);
     button.append(svg);
   } else button.textContent = label;

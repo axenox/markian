@@ -396,7 +396,7 @@ Omitted callbacks and `documentBase` use the effective defaults below.
 
 Viewer callback context contains `{ markdown, revision, theme, documentBase, signal }`. Resource callbacks add `{ destination, kind: "link" | "image" }`; navigation also adds `event: MouseEvent`. Renderer callbacks add `{ language, source }` and return HTML/SVG text or a promise. They are bounded and sanitized as described in [viewer renderers](Extensibility.md#viewer-renderers).
 
-All options are construction-time settings. Use `set`, `setTheme`, and `destroy` for live operations. The viewer has no editor toolbar, history, form integration, or mutable task controls. Configured content stylesheets are instance-owned; load the base viewer CSS separately.
+All options are construction-time settings. Use `set`, `setTheme`, and `destroy` for live operations. The viewer has no editor toolbar, history, form integration, or mutable task controls. Fences provide source-copy controls; rendered Mermaid also has [zoom and fullscreen inspection](Extensions/Mermaid.md#viewer-inspection), without additional options. Configured content stylesheets are instance-owned; load the base viewer CSS separately.
 
 ### Viewer Mermaid Adapter
 

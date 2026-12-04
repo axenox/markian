@@ -87,7 +87,7 @@ test('viewer comparison mirrors editor changes and shares equal responsive panes
   await page.locator('#replace').click();
   await expect(page.locator('#viewer h1')).toHaveText('Updated notes');
   await page.locator('#destroy').click();
-  await expect(page.locator('[data-markian], [data-markian-viewer]')).toHaveCount(0);
+  await expect(page.locator('#editor [data-markian], #viewer [data-markian-viewer]')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
@@ -225,8 +225,8 @@ test('viewer Mermaid loading is explicit, lazy and independently disabled per in
     await emptyViewer.set('```mermaid\ngraph LR\n Draft-->Review\n```');
   });
   expect(runtimeRequests).toHaveLength(1);
-  await expect(page.locator('[data-markian-viewer] svg')).toHaveCount(1);
-  await expect(page.locator('[data-markian-viewer] svg')).toContainText('Draft');
+  await expect(page.locator('[data-markian-viewer] .markian-rendered-fence svg')).toHaveCount(1);
+  await expect(page.locator('[data-markian-viewer] .markian-rendered-fence svg')).toContainText('Draft');
   expect(await page.evaluate(() => disabledViewer.element.querySelector('pre').textContent)).toContain('A-->B');
   expect(await page.evaluate(() => viewerErrors)).toEqual([]);
   expect(await page.evaluate(() => typeof window.MarkianMermaid)).toBe('undefined');
@@ -254,6 +254,109 @@ test('viewer optional renderer failure retains readable source and reports the e
   expect(result.errors).toEqual(['Unavailable renderer']);
 });
 
+test('viewer fence copy controls retain literal source, local scrolling and clipboard errors', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/Examples/viewer.html');
+  await page.evaluate(async () => {
+    window.copyErrors = [];
+    viewer.destroy();
+    window.viewer = MarkianViewer.create(document.querySelector('#viewer'), {
+      markdown: '```unknown\n  literal <tag>\n' + 'wide '.repeat(200) + '\n```\n\n```mermaid\nflowchart LR\n A-->B\n```',
+      onError: error => copyErrors.push(error.message),
+    });
+    await viewer.ready;
+  });
+  const block = page.locator('#viewer .markian-viewer-fence').first();
+  const copy = block.getByRole('button', { name: 'Copy code' });
+  await expect(copy).toHaveCSS('opacity', '1');
+  await expect(block.locator('[role="toolbar"]')).toHaveCSS('opacity', '0');
+  await block.hover();
+  await expect(block.locator('[role="toolbar"]')).toHaveCSS('opacity', '1');
+  await block.locator('pre').evaluate(pre => { pre.scrollLeft = pre.scrollWidth; });
+  await copy.click();
+  expect(await page.evaluate(async () => (await navigator.clipboard.readText()).replace(/\r\n/g, '\n'))).toBe('  literal <tag>\n' + 'wide '.repeat(200) + '\n');
+  await page.mouse.move(0, 0);
+  await copy.focus();
+  await expect(block.locator('[role="toolbar"]')).toHaveCSS('opacity', '1');
+  await page.evaluate(() => {
+    Object.defineProperty(navigator.clipboard, 'writeText', { configurable: true, value: () => Promise.reject(new Error('Clipboard denied')) });
+  });
+  await copy.click();
+  await expect.poll(() => page.evaluate(() => copyErrors)).toEqual(['Clipboard denied']);
+  await expect(page.locator('#viewer .markian-viewer-fence').nth(1).getByRole('button')).toHaveCount(1);
+});
+
+for (const [theme, width] of [['light', 1100], ['dark', 360]]) {
+  test(`viewer diagram hover controls support thin diagrams and fullscreen (${theme}, ${width})`, async ({ page, context }, testInfo) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/Examples/index.html');
+    await page.addStyleTag({ url: '/dist/markian-viewer.css' });
+    await page.addScriptTag({ url: '/dist/markian-viewer.min.js' });
+    await page.evaluate(async theme => {
+      const host = document.createElement('article');
+      host.id = 'inspection';
+      host.style.cssText = 'width:260px; overflow:hidden; transform:translateX(1px)';
+      document.querySelector('main').prepend(host);
+      window.diagramSource = 'flowchart LR\n  A[Start] --> B[Finish]\n';
+      window.diagramMarkdown = '```mermaid\n' + diagramSource + '```';
+      const options = {
+        markdown: diagramMarkdown, theme, mermaid: true,
+        renderers: { mermaid: () => '<svg viewBox="0 0 12000 120" width="12000" height="120"><text x="10" y="80">Long diagram</text></svg>' },
+      };
+      window.viewer = MarkianViewer.create(host, options);
+      const other = document.createElement('article');
+      other.id = 'other-inspection';
+      document.querySelector('main').append(other);
+      window.otherViewer = MarkianViewer.create(other, options);
+      await Promise.all([viewer.ready, otherViewer.ready]);
+    }, theme);
+    const block = page.locator('#inspection .markian-viewer-fence');
+    const diagram = block.locator('.markian-rendered-fence');
+    const svg = diagram.locator('svg');
+    const controls = block.getByRole('toolbar');
+    expect((await svg.boundingBox()).height).toBeLessThan(5);
+    expect((await block.boundingBox()).height).toBeGreaterThanOrEqual(50);
+    await block.hover();
+    await expect(controls).toHaveCSS('opacity', '1');
+    await block.getByRole('button', { name: 'Maximize' }).click();
+    await expect(block).toHaveClass(/markian-fullscreen/);
+    const expanded = await block.boundingBox();
+    expect(expanded.width).toBe(width - 24);
+    expect(expanded.x).toBe(12);
+    expect(expanded.height).toBe(876);
+    await expect(diagram).toBeFocused();
+    const initial = (await svg.boundingBox()).width;
+    await block.getByRole('button', { name: 'Zoom in' }).click();
+    expect((await svg.boundingBox()).width).toBeGreaterThan(initial);
+    await block.getByRole('button', { name: 'Zoom out' }).click();
+    expect(Math.abs((await svg.boundingBox()).width - initial)).toBeLessThan(2);
+    for (let index = 0; index < 8; index++) await block.getByRole('button', { name: 'Zoom in' }).click();
+    await diagram.evaluate(node => { node.scrollLeft = node.scrollWidth; });
+    expect(await diagram.evaluate(node => node.scrollLeft)).toBeGreaterThan(0);
+    await expect(block.getByRole('button', { name: 'Restore' })).toBeInViewport();
+    await block.getByRole('button', { name: 'Copy Mermaid source' }).click();
+    expect(await page.evaluate(async () => (await navigator.clipboard.readText()).replace(/\r\n/g, '\n'))).toBe(await page.evaluate(() => diagramSource));
+    expect(await page.evaluate(() => viewer.get())).toBe(await page.evaluate(() => diagramMarkdown));
+    await expect(page.locator('#other-inspection .markian-fullscreen')).toHaveCount(0);
+    await expect(controls).toHaveCSS('background-color', theme === 'dark' ? 'rgb(32, 38, 36)' : 'rgb(255, 255, 255)');
+    await page.screenshot({ path: testInfo.outputPath(`diagram-fullscreen-${theme}-${width}.png`) });
+    await page.keyboard.press('Escape');
+    await expect(block).not.toHaveClass(/markian-fullscreen/);
+    await expect(block.getByRole('button', { name: 'Maximize' })).toBeFocused();
+    await block.getByRole('button', { name: 'Maximize' }).click();
+    await block.getByRole('button', { name: 'Restore' }).click();
+    await expect(block).not.toHaveClass(/markian-fullscreen/);
+    await block.getByRole('button', { name: 'Maximize' }).click();
+    await page.evaluate(() => viewer.set('# Replacement'));
+    await expect(page.locator('.markian-viewer-fence:popover-open')).toHaveCount(0);
+    await page.evaluate(async () => { await viewer.set(diagramMarkdown); });
+    await block.hover();
+    await block.getByRole('button', { name: 'Maximize' }).click();
+    await page.evaluate(() => viewer.destroy());
+    await expect(page.locator('.markian-viewer-fence:popover-open')).toHaveCount(0);
+  });
+}
 test('viewer shares semantic and security fixtures with editor Preview and coexists without global or theme collisions', async ({ page }) => {
   await page.goto('/Examples/viewer.html');
   await page.addStyleTag({ url: '/dist/markian.css' });

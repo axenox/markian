@@ -14,6 +14,7 @@ These are implementation values, not separate host configuration options. Keep t
 | Visual text area | The Milkdown wrapper is a flex column with a 100% minimum height; the editable document grows to fill it. Empty and short documents accept clicks throughout the pane, including padding. Long documents grow naturally and scroll inside the visual pane. |
 | Shared desktop buttons | 32px targets; pinned toolbar controls retain their own compact dimensions. |
 | Main and floating toolbars | Share `--markian-toolbar-height` (40px desktop, 50px in compact layouts), `--markian-toolbar-padding` (4px 6px), and toolbar button/icon overrides. Buttons default to 28px desktop and 40px compact; icons default to 18px. Floating controls stay on one horizontally scrollable row. |
+| Viewer fence toolbars | Reuse shared floating controls with a 4px top/right inset and a maximum width of the block minus 8px. They remain outside locally scrolling content. Diagram inspection dimensions belong in the [Mermaid developer guide](../Extensions/Mermaid_extension.md#workspace-layout-and-styling). |
 | Destination fields | Shared 34px height in transient forms. |
 | Search rows | Find and Replace each use a flexible input column followed by two shared buttons, with a 4px column gap. The popup uses 70% opacity when neither focused nor hovered, and full opacity while focused or hovered. |
 | Mention suggestions | Up to 320px wide, with 8px viewport side clearance; height bounded by 240px and 40vh. Reuse regular dropdown 4px padding/radius, no row gaps, and shared menu-row sizing. |

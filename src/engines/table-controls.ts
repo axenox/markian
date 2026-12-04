@@ -3,7 +3,7 @@
  * See Docs/Development/Components/Table_editor.md for interaction rules.
  */
 import { CellSelection, Plugin, TableMap, closeHistory, selectedRect, type EditorView, type ProseNode } from './prose';
-import { commandButton } from '../ui/controls';
+import { commandButton } from '../controls';
 
 type Axis = 'row' | 'column';
 interface TableContext {

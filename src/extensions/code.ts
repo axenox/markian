@@ -1,6 +1,6 @@
 /** Code workspace and optional highlighting; see ../../Docs/Development/Extensions/Code_extension.md. */
 import './code.css';
-import { commandButton } from '../ui/controls';
+import { commandButton } from '../controls';
 import type { ExtensionFactory, Disposer, SourceHandle, SourceToken } from '../types';
 import { renderTokens } from './highlight-tokens';
 

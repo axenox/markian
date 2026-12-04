@@ -3,7 +3,7 @@ import type { EditorView } from '../engines/prose';
 import { closeHistory, TextSelection } from '../engines/prose';
 import type { SourceEditor } from '../engines/source';
 import { safeUrl } from '../render/markdown';
-import { commandButton } from './controls';
+import { commandButton } from '../controls';
 
 function field(document: Document, parent: HTMLElement, label: string, type = 'text'): HTMLInputElement {
   const wrapper = document.createElement('label');

@@ -3,6 +3,7 @@ import { headings, renderMarkdown, safeUrl, validateMarkdown } from './render/ma
 import { loadStylesheets, markdownClasses, stylesheetUrls } from './styles';
 import { validateInlineHtml, type InlineHtmlTag } from './render/inline-html';
 import { installTemplateStyles, templateStyles, type TemplateStyle } from './render/template-styles';
+import { mountFenceControls } from './viewer-controls';
 export type { TemplateStyle } from './render/template-styles';
 import './viewer.css';
 
@@ -143,16 +144,18 @@ export function create(host: HTMLElement, options: ViewerOptions = {}): Viewer {
     element.replaceChildren(content);
     const pending = [...content.querySelectorAll<HTMLElement>('pre > code')].map(async (code, index) => {
       const language = [...code.classList].find(name => name.startsWith('language-'))?.slice(9) ?? '';
+      const pre = code.parentElement;
+      if (!pre) return;
+      const source = code.textContent ?? '';
+      const diagramControls = mountFenceControls(pre, source, controller.signal, report);
       if (language === 'mermaid' && !options.mermaid) return;
       const renderer = renderers.get(language);
       if (!renderer) return;
-      const pre = code.parentElement;
-      if (!pre) return;
       try {
         let cancel = () => {};
         const aborted = new Promise<undefined>(resolve => { cancel = () => resolve(undefined); controller.signal.addEventListener('abort', cancel, { once: true }); });
         let html: string | undefined;
-        try { html = await Promise.race([Promise.resolve().then(() => renderer({ ...context, language, source: code.textContent ?? '' })), aborted]); }
+        try { html = await Promise.race([Promise.resolve().then(() => renderer({ ...context, language, source })), aborted]); }
         finally { controller.signal.removeEventListener('abort', cancel); }
         if (controller.signal.aborted || destroyed || html === undefined) return;
         if (typeof html !== 'string') throw new TypeError(`Viewer renderer ${language} must return HTML or SVG text.`);
@@ -181,6 +184,7 @@ export function create(host: HTMLElement, options: ViewerOptions = {}): Viewer {
           }
         }
         pre.replaceWith(replacement);
+        if (mermaid) diagramControls(replacement);
       } catch (error) {
         if (!controller.signal.aborted && !destroyed) report(error);
       }

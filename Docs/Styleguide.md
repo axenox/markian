@@ -98,7 +98,9 @@ View navigation is not a document edit. Opening Help preserves the suspended dra
 
 Read-only/disabled editors retain selection, copying, search without replacement, safe links, outline navigation, Help, fullscreen, and diagram inspection. They block typing, paste/drop, task toggles, insertion, formatting, replacement, uploads, and undo/redo. Preserve pending drafts and history through permission changes. Preview is a nonediting view, not a mandatory mode switch when permissions change.
 
-The standalone viewer has no editor controls or frame. Its root is `[data-markian-viewer].markian-viewer`, with instance-local theme and shared `.markian-document` typography. Tasks are always disabled. Long code and wide tables scroll locally, images fit the host, and links show keyboard focus.
+The standalone viewer has no editor toolbar or frame. Its root is `[data-markian-viewer].markian-viewer`, with instance-local theme and shared `.markian-document` typography. Tasks are always disabled. Long code and wide tables scroll locally, images fit the host, and links show keyboard focus.
+
+Viewer fenced blocks use the shared top-right hover/focus toolbar for copying their literal source. Controls remain visible on touch devices and stay outside the block's scrolling content. Rendered diagrams retain a usable hover target even when their fitted image is very thin. Fullscreen inspection uses the editor's viewport-following window pattern, with controls still reachable and Escape restoring focus. Diagram-specific actions are described in the [Mermaid guide](Extensions/Mermaid.md#viewer-inspection).
 
 In editable Visual view, ordinary link clicks place the caret for editing. Holding Ctrl or Cmd changes the link cursor to a hand pointer; clicking then opens the link without changing the existing selection or selecting its paragraph. Read-only links use a hand pointer and open without a modifier.
 

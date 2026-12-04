@@ -92,7 +92,7 @@ Pan, zoom and reset change only presentation, not Markdown. Read-only/disabled e
 
 Diagram labels are centered. Loading and errors stay outside the pannable surface and never replace source. The previous diagram remains visible during refresh until a new result or an error is available, avoiding layout collapse. Transient loading messages are hidden while focus is inside the owning editor; failures remain visible. Missing configuration or a failed render shows an error with Retry while retaining editable source.
 
-Pele uses its own fonts and layout rather than Mermaid.js geometry or themes. Diagram colors follow the owning Markian instance, so light/dark themes remain independent and custom colors remain intact. Default shapes use the gray code surface and muted-text borders. Sequence, flowchart and state notes use pale-yellow folded paper, with subdued amber in dark mode. Viewer diagrams fit the host with a responsive maximum and have no editing or pan/zoom toolbar.
+Pele uses its own fonts and layout rather than Mermaid.js geometry or themes. Diagram colors follow the owning Markian instance, so light/dark themes remain independent and custom colors remain intact. Default shapes use the gray code surface and muted-text borders. Sequence, flowchart and state notes use pale-yellow folded paper, with subdued amber in dark mode. Viewer diagrams fit the host and provide the [inspection controls](#viewer-inspection) below without editing tools.
 
 ## Public Helpers and Host Renderers
 
@@ -130,7 +130,15 @@ Load viewer core JS/CSS and the render-only adapter, not the editor extension:
 </script>
 ```
 
-Viewer Mermaid defaults to false. Even a registered renderer is not called without `mermaid: true`; enabling with no matching fence loads nothing. The adapter requires an explicit source URL or supported host renderer. Its runtime checks, bounds and isolation policy match editor Mermaid, but it supplies no editing or pan/zoom UI.
+Viewer Mermaid defaults to false. Even a registered renderer is not called without `mermaid: true`; enabling with no matching fence loads nothing. The adapter requires an explicit source URL or supported host renderer. Its runtime checks, bounds and isolation policy match editor Mermaid. Viewer core owns inspection controls; the adapter supplies no editing UI.
+
+### Viewer Inspection
+
+Hover over a rendered diagram or focus its controls to show Zoom in, Zoom out, Maximize and Copy Mermaid source. Touch devices keep the controls visible. Even a long diagram fitted to a very thin image has a usable hover area.
+
+Maximize opens only that diagram in the same viewport-following fullscreen window style as the editor. The toolbar remains visible for zooming, copying and Restore. Escape also restores the inline diagram and focuses Maximize. Zoomed diagrams scroll inside their own surface; the controls do not scroll away. A focused diagram also accepts plus/minus for zoom and ordinary keyboard scrolling.
+
+The viewer uses these buttons and local scrolling instead of a separate pan/zoom widget or drag-to-pan interaction. Zoom changes presentation only. Copy Mermaid source copies the literal block body, not the SVG or Markdown fences. Neither action changes `viewer.get()`. Replacement, theme changes and destruction close fullscreen inspection and release its resources. Missing, disabled or failed renderers retain ordinary code with Copy code.
 
 ## Limits and Safety
 

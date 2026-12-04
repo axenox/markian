@@ -561,8 +561,8 @@ policy is applied after reference resolution and survives HTML sanitization.
 
 The [size report](../../dist/sizes.json) records core-only editor/viewer JS and
 CSS, additive combined costs, the optional viewer adapter, and external Mermaid.
-Viewer JS/CSS is about 24% of editor gzip bytes. Build gates cap JS at
-250,000/80,000/70,000 raw/gzip/Brotli bytes, CSS at 6,000/1,800/1,600 bytes, and
+Viewer JS/CSS is about 22% of editor gzip bytes. Build gates cap JS at
+250,000/80,000/70,000 raw/gzip/Brotli bytes, CSS at 10,000/2,600/2,200 bytes, and
 viewer/editor totals at 35% in each encoding. The actual bundled import graph
 rejects editor dependencies. Focused Chromium checks cover semantic/security
 fixtures against active Preview, source/lifecycle/stale-result safety, resources,
@@ -571,9 +571,11 @@ real image decoding, focus, and lazy Mermaid. The archive fixture installs with
 scripts disabled and checks viewer-only offline/subdirectory delivery. This is
 not a claim that W9, W10, publication, or host display-widget adoption is complete.
 
+Viewer inspection adds shared hover/focus controls for source copying and rendered Mermaid zoom/fullscreen, without loading editor commands or workspaces. The CSS budget includes these shared controls and fullscreen presentation; JavaScript and viewer/editor ratio budgets remain unchanged. Diagram controls replace any need for a facade-owned pan/zoom widget. See [viewer inspection](../Extensions/Mermaid.md#viewer-inspection).
+
 Owner: Markian. Schedule immediately after W10's Codiware integration and before display-widget adoption in W11/W12. W10 does not depend on W16. W1-W3 must already have separated shared rendering/policy/content styles from editor engines and UI; W16 depends on those boundaries, W2's packaging, and applicable W9 security/accessibility gates, not on Core's W15 extension.
 
-Deliver a separate prebuilt viewer JS/CSS entry point and declarations using the shared Markdown/rendering modules. Include Markdown parsing, sanitization, URL resolution, heading anchors, content typography, and light/dark themes. Exclude Milkdown/ProseMirror, CodeMirror, editor sessions/history, toolbars, dialogs, insertion, and data-provider UI. Rendering must not construct a disabled editor or mutate Markdown. Keep a small lifecycle API for mounting, readiness, replacing Markdown, theme changes, safe host link/image resolution/navigation, and destruction; finalize names and compatibility in this package rather than implying current exports.
+Deliver a separate prebuilt viewer JS/CSS entry point and declarations using the shared Markdown/rendering modules. Include Markdown parsing, sanitization, URL resolution, heading anchors, content typography, light/dark themes and nonediting block inspection. Exclude Milkdown/ProseMirror, CodeMirror, editor sessions/history, editor toolbars/dialogs, insertion, and data-provider UI. Rendering must not construct a disabled editor or mutate Markdown. Keep a small lifecycle API for mounting, readiness, replacing Markdown, theme changes, safe host link/image resolution/navigation, and destruction; finalize names and compatibility in this package rather than implying current exports.
 
 Support multiple independent viewers and coexistence with editors without duplicate globals, conflicting CSS, or shared mutable document state. Retain safe native selection/copy/link navigation; tasks are nonmutating. Generated bodies render as ordinary Markdown and invisible comments remain invisible without Core, marker editing, or provider execution. Mermaid and code highlighting remain explicit optional rendering capabilities: separate render-only adapters/assets from W13/W14 editing UI where necessary and do not load a full editing extension to display a fence. Missing/disabled renderers use safe plain-code fallback. No AJAX, implicit CDN, consumer build, or editor CSS dependency.
 

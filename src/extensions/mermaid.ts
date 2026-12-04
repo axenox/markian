@@ -1,7 +1,7 @@
 /** Diagram rendering and source workspace; see ../../Docs/Development/Extensions/Mermaid_extension.md. */
 import DOMPurify from 'dompurify';
 import './mermaid.css';
-import { commandButton } from '../ui/controls';
+import { commandButton } from '../controls';
 import type { Disposer, ExtensionFactory, RendererContext, SourceHandle } from '../types';
 import { bounded, loadMermaid, type MermaidRenderer } from '../mermaid-runtime';
 import { diagramFor, diagrams, genericSnippets } from './mermaid-snippets';

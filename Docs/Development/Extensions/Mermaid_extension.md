@@ -10,6 +10,8 @@ Loads of the same resolved URL are shared within a bundle; editor and viewer bun
 
 The shared loader and renderer contract live in [mermaid-runtime.ts](../../../src/mermaid-runtime.ts). The [editor extension](../../../src/extensions/mermaid.ts) owns diagram controls and block editing; the [viewer adapter](../../../src/viewer-mermaid.ts) only renders diagrams.
 
+Viewer core's [fence controls](../../../src/viewer-controls.ts) wrap the sanitized result after a current render succeeds. The adapter still returns only SVG text. Viewer controls use shared buttons and fullscreen sizing, retain source separately, and disconnect their resize observer and close the top-layer inspection on render cancellation. They never import the editor extension or its pan/zoom implementation.
+
 ## Workspace Snippets and Templates
 
 [mermaid-snippets.ts](../../../src/extensions/mermaid-snippets.ts) owns ordinary source templates, grouped literal fragments and declaration detection. The extension mounts an instance-owned sidebar, updates it on draft events and disposes that subscription with the view. Unknown declarations use only generic comments. A normal comment distinguishes the flowchart-based use-case template; it is not removed from saved Markdown.
@@ -39,6 +41,10 @@ The extension owns [mermaid.css](../../../src/extensions/mermaid.css), distribut
 | Snippet buttons | Shared `.markian-button` controls that grow to their content, with 8px vertical/4px horizontal padding and 12px labels. |
 | Code fragments | 11px monospace at 1.5 line height; wrap within the button. Use `--markian-code` and `--markian-text`, with the background fitted to the fragment. |
 | Highlighting diagnostic | Outside the source scroller, with 8px vertical/12px horizontal padding and 12px text; no space when empty. |
+| Viewer diagram hover target | At least 48px high, or 58px at container widths of 480px or less, so a thin fitted SVG can still reveal and contain the shared toolbar. |
+| Viewer inline diagram scroller | Maximum height 480px; zoom ranges from 0.2 to 16 times the fitted size. Fullscreen removes the height cap and fits against both available dimensions before applying zoom. |
+
+Viewer inspection keeps controls outside the scroller, uses the shared 4px top/right toolbar inset, and retains them throughout fullscreen. Its manual top-layer popover avoids clipping and transformed host containing blocks without reparenting the themed DOM. Fullscreen shares core viewport sizing and insets; focus cycles inside inspection until Restore or Escape. Viewer dimensions belong here rather than in the global style guide.
 
 Use the shared toolbar menu for Diagram type and shared `.markian-floating`/`.markian-button` controls for preview actions. Preview controls overlay the top right without reserving a fixed strip and scroll horizontally when needed. Hover/focus reveals them; touch and error states keep them visible. Avoid extra card wrappers around diagrams or boxed snippet sections.
 

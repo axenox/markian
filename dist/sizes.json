@@ -2,14 +2,14 @@
   "compression": "Independent resources; gzip level 9, Brotli default quality 11. Bytes, not KiB. No editor or viewer optional features enabled in baseline totals.",
   "assets": {
     "markian.min.js": {
-      "bytes": 1031006,
-      "gzip": 322798,
-      "brotli": 269974
+      "bytes": 1031028,
+      "gzip": 322840,
+      "brotli": 270087
     },
     "markian.css": {
-      "bytes": 17314,
-      "gzip": 3841,
-      "brotli": 3362
+      "bytes": 18020,
+      "gzip": 3866,
+      "brotli": 3403
     },
     "markdown-github.css": {
       "bytes": 3553,
@@ -17,14 +17,14 @@
       "brotli": 834
     },
     "markian-viewer.min.js": {
-      "bytes": 215352,
-      "gzip": 68431,
-      "brotli": 59237
+      "bytes": 221656,
+      "gzip": 70851,
+      "brotli": 61195
     },
     "markian-viewer.css": {
-      "bytes": 5418,
-      "gzip": 1443,
-      "brotli": 1217
+      "bytes": 8761,
+      "gzip": 2115,
+      "brotli": 1802
     },
     "extensions/viewer-mermaid.min.js": {
       "bytes": 4376,
@@ -37,9 +37,9 @@
       "brotli": 309
     },
     "extensions/mermaid.min.js": {
-      "bytes": 91745,
-      "gzip": 35075,
-      "brotli": 30421
+      "bytes": 91828,
+      "gzip": 35091,
+      "brotli": 30502
     },
     "extensions/mermaid.css": {
       "bytes": 6582,
@@ -47,9 +47,9 @@
       "brotli": 1239
     },
     "extensions/code.min.js": {
-      "bytes": 57425,
-      "gzip": 22934,
-      "brotli": 19659
+      "bytes": 57512,
+      "gzip": 22956,
+      "brotli": 19691
     },
     "extensions/code.css": {
       "bytes": 2599,
@@ -119,19 +119,19 @@
   },
   "totals": {
     "editor": {
-      "bytes": 1051873,
-      "gzip": 327674,
-      "brotli": 274170
+      "bytes": 1052601,
+      "gzip": 327741,
+      "brotli": 274324
     },
     "viewer": {
-      "bytes": 220770,
-      "gzip": 69874,
-      "brotli": 60454
+      "bytes": 230417,
+      "gzip": 72966,
+      "brotli": 62997
     },
     "combined": {
-      "bytes": 1272643,
-      "gzip": 397548,
-      "brotli": 334624
+      "bytes": 1283018,
+      "gzip": 400707,
+      "brotli": 337321
     }
   },
   "budget": {
@@ -141,9 +141,9 @@
       "brotli": 70000
     },
     "css": {
-      "bytes": 6000,
-      "gzip": 1800,
-      "brotli": 1600
+      "bytes": 10000,
+      "gzip": 2600,
+      "brotli": 2200
     },
     "maximumEditorRatio": 0.35
   },

@@ -16,6 +16,8 @@ Tab inserts the configured indentation; Shift+Tab outdents. Incoming code tabs e
 
 ## Languages and XML
 
+The standalone viewer provides Copy code on fenced blocks without loading this editor extension. Hover or keyboard focus reveals its toolbar; touch devices keep it visible. Copying retains the literal body, including indentation, without fence markers or highlighted HTML. See [clipboard behavior](../Interoperability.md#clipboard-formats-and-smart-paste).
+
 The default catalogue includes JavaScript, TypeScript, JSON, CSS, HTML, XML, PHP, SQL, Python and YAML. Selected Highlight.js grammars ship as separate offline script assets without editing engines. Only matching enabled languages load; Code has no Mermaid dependency.
 
 XML is a separate Code language choice and uses the `xml` fence and language asset. It highlights generic XML, including declarations, namespaced elements and attributes, comments and CDATA. HTML remains a separate choice. Both use Highlight.js's XML grammar; choosing a language changes the fence label, not the source body. XML fences previously used the HTML alias; they now use the explicit XML entry without changing saved content.
