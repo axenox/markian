@@ -23,6 +23,7 @@ Start with the usage guides to embed and customize Markian. The development guid
 - [Code guide](Development/Code_guide.md): source layout and ownership.
 - [Writing extensions](Development/Writing_extensions.md): extension initialization and cleanup.
 - [Visual editor](Development/Components/Visual_editor.md): layout dimensions, document spacing, and responsive thresholds.
+- [Viewer](Development/Components/Viewer.md): rendering, lifecycle, inspection controls, layout and distribution checks.
 - [Toolbars](Development/Components/Toolbars.md): floating-control positioning.
 - [Table editor](Development/Components/Table_editor.md): table controls, selections, and row/column operations.
 - [Mermaid extension](Development/Extensions/Mermaid_extension.md): runtime loading, SVG styling, and safety boundaries.

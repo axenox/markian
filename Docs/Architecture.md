@@ -22,9 +22,7 @@ A read-only or disabled editor keeps its nonmutating controls: selection, search
 
 The viewer does not construct an editor or load editing engines. It retains the exact Markdown supplied by its host and creates disposable sanitized output. Tasks are always disabled. Its value, theme, callbacks, DOM, and pending render work are instance-local.
 
-Viewer fences own nonediting hover/focus controls for copying source and inspecting rendered diagrams. Shared buttons and viewport-following fullscreen sizing are engine-independent presentation primitives, not editor commands or sessions. The viewer owns its inspection overlays, focus, zoom, clipboard errors and teardown; render-only adapters still return sanitized presentation without owning controls.
-
-Editor Preview and viewer share Markdown parsing, safe rendering, heading anchors, and content typography. They need not have identical DOM. An editor/viewer comparison page intentionally loads both bundles; display-only hosts need only viewer assets.
+Editor Preview and viewer share Markdown parsing, safe rendering, heading anchors, and content typography. Viewer implementation, lifecycle and inspection ownership are documented in the [viewer developer guide](Development/Components/Viewer.md).
 
 ## Host Responsibilities
 

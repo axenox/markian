@@ -29,14 +29,12 @@ This guide maps current source responsibilities for contributors. Public concept
 | [template-styles.ts](../../src/render/template-styles.ts) | Shared template CSS type, browser rule parsing, document-only instance scoping and stylesheet cleanup. No editor engine dependency. |
 | [mermaid-runtime.ts](../../src/mermaid-runtime.ts) | Explicit host loading, API validation, bounds and isolated serialized rendering returning Mermaid's original SVG. |
 | [toolbar.ts](../../src/ui/toolbar.ts) | Declarative default layout, validation, and group-local contribution projection. |
-| [controls.ts](../../src/controls.ts) | Engine-independent buttons, selected icons, built-in aliases and bounded DOMPurify-sanitized raw SVG; viewer callers bundle only their selected icon paths. |
+| [controls.ts](../../src/controls.ts) | Engine-independent buttons, selected icons, built-in aliases and bounded DOMPurify-sanitized raw SVG. |
 | [controls.css](../../src/controls.css) | Shared button, floating-toolbar and fullscreen presentation for editor and viewer. |
 | [fullscreen.ts](../../src/fullscreen.ts) | Shared viewport-following fullscreen sizing and paired listener cleanup. |
 | [panels.ts](../../src/ui/panels.ts) | Search/destination forms, suggestions, validation, focus, and lookup cancellation. |
 | [static-search.ts](../../src/ui/static-search.ts) | Disposable Help/Preview highlights without Markdown mutation. |
-| [viewer.ts](../../src/viewer.ts) | Separate viewer factory, exact source, safe render lifecycle, resources, adapters, and host restoration. |
-| [viewer-controls.ts](../../src/viewer-controls.ts) | Nonediting fence-copy controls and disposable diagram zoom/fullscreen inspection, independent of editor commands. |
-| [viewer-mermaid.ts](../../src/viewer-mermaid.ts) | Optional render-only viewer adapter, not editor UI. |
+| Viewer | See the [viewer developer guide](Components/Viewer.md) for its source map and implementation. |
 | [extensions/code.ts](../../src/extensions/code.ts) | Public-API Code workspace, language catalogue/loader, bounded token rendering, retry, local source/language history and block-session projection. |
 | [extensions/code-language.ts](../../src/extensions/code-language.ts) | Isolated Highlight.js instance and grammar-to-source-token adapter for separately built language assets; no editing engine imports. |
 | [extensions/mermaid.ts](../../src/extensions/mermaid.ts) | Optional diagram renderer/workspace, pan/zoom, source handles, help, and teardown. |
@@ -50,7 +48,7 @@ Build scripts live in `Scripts`, runnable examples in `Examples`, and current te
 
 Only the visual adapter imports Milkdown. Ordinary editing uses Markian-owned definitions and shared ProseMirror exports; extensions use public API, not engines. Milkdown is replaceable wiring, while ProseMirror, remark/mdast, and CodeMirror remain the main foundations. Do not add a competing abstraction over ProseMirror.
 
-Shared rendering cannot import editor controllers, engines, sessions, history, commands, or toolbar UI. Viewer presentation may use engine-independent buttons and fullscreen primitives, not editor toolbars or extension workspaces. Viewer builds embed shared rendering source independently, with no hidden runtime chunk. Build checks inspect the actual viewer module graph and enforce dependency/size boundaries. Keep host data transport out of all library modules.
+Shared rendering cannot import editor controllers, engines, sessions, history, commands, or toolbar UI. See the [viewer dependency boundaries](Components/Viewer.md#source-and-dependency-boundaries). Keep host data transport out of all library modules.
 
 Only `translations.ts` may reference browser fetch, and only for explicitly configured static translation assets without credentials or application transport settings. Its load is bounded, abortable and atomic; extensions initialize after all configured files merge. English is a JSON import embedded by the build. The manifest identifies package-root translation files separately from `dist` assets; npm and Composer ship them without a consumer build.
 

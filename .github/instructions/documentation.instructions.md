@@ -12,6 +12,8 @@ Carefully inspect and update instructions every time you change something! Make 
 - Use Github compatible markdown (including mermaid for diagrams)
 - Use simple words - the docs must be easy to understand!
 - When adding information, choose the appropriate file carefully. Avoid adding similar information to multiple docs files. Find the document with the best-fit scope for your new information.
+- Prefer one owning place for each feature description. Do not mention or summarize every feature change in all related guides. Other documents should link to the owner; update them only when their own contract, shared rule or navigation changes.
+- Keep public API and configuration contracts in their references, user workflows in usage guides, and implementation details in the owning developer guide. These different audiences do not require repeated feature descriptions.
 - If there is no suitable existing document, create a new one - e.g. a new Component document in `Development` folder.
 
 
@@ -73,6 +75,8 @@ This documentation should also show, hot wo customize and extend the editor, whi
 ### Development documentation
 
 All documentation in the `Development` folder is intended for contributors - humans and agents. Only add files here if the in-code documentation is not sufficient! Prefer in-code documentation for behaviors and implementation details over separate development documents.
+
+`Docs/Development/Components/Viewer.md` owns all viewer-specific developer documentation, including the render-only Mermaid adapter, lifecycle, dependency boundaries, inspection controls, exact layout values and distribution checks. Other developer guides and Architecture should link there rather than repeat those details. Keep viewer sections in `Docs/Styleguide.md`; public viewer API, options and user-facing extension guidance remain in their existing references. Plans record scope, decisions and remaining acceptance work, not a second current implementation guide.
 
 `Docs/Development/Components/Visual_editor.md` owns exact core editor dimensions, shared control sizes, document spacing, line heights, and responsive thresholds. Extension-specific dimensions and thresholds belong in that extension's developer guide. Update the owning guide alongside changes to those values. Keep shared qualitative design principles in the style guide and link to the owning developer guide instead of duplicating numeric definitions there. Component-specific details, such as floating-toolbar positioning, can remain in their owning component guides.
 
