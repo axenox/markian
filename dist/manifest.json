@@ -243,7 +243,7 @@
       "bytes": 4571
     },
     "types/engines/fenced-code.d.ts": {
-      "sha256": "10b316e1daa7d99482eae03fda0306648a553e727d665973e143f19a76f91663",
+      "sha256": "da1de9f17a40998bb5e7ed54ace7c26ac9d6eae106c659cbb7dd3dcf86adfd76",
       "bytes": 907
     },
     "types/engines/indentation.d.ts": {
@@ -275,7 +275,7 @@
       "bytes": 376
     },
     "types/extensions/code.d.ts": {
-      "sha256": "ee31a500a36858c2c70c9ba8cb6601ac8ef96883e48498863c77940c9d36661e",
+      "sha256": "2bfdb58f5b7877da84856f95a863d7808540415cdd7da632d177a19a7c9c56b9",
       "bytes": 1288
     },
     "types/extensions/highlight-tokens.d.ts": {

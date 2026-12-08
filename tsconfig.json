@@ -5,6 +5,7 @@
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
     "strict": true,
     "skipLibCheck": true,
     "declaration": true,

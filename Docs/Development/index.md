@@ -6,6 +6,8 @@ These guides are for contributors changing Markian. Integrators should start wit
 
 Use Node.js 24 and npm for the documented development workflow. Package metadata currently permits Node.js 22.12.0 or later.
 
+Source checks and declaration generation use the pinned TypeScript 7 compiler. The TypeScript configuration includes Vite's client types for CSS asset imports; consumers still need no compiler or build step.
+
 ```powershell
 npm ci
 npm run build

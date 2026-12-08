@@ -9,7 +9,7 @@ export declare function fencedCodeEditing(readOnly: () => boolean, tabWidth: num
         update(updated: ProseNode): boolean;
         stopEvent: (event: Event) => boolean;
         ignoreMutation: (mutation: MutationRecord | {
-            type: "selection";
+            type: 'selection';
             target: Node;
         }) => boolean;
         destroy(): void;

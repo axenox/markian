@@ -27,9 +27,9 @@ export declare const supportedLanguages: ({
     label: string;
     aliases: string[];
 } | {
+    aliases?: undefined;
     id: string;
     label: string;
-    aliases?: undefined;
 })[];
 /** Compatible URLs are retained across instances; rejected loads can be retried. */
 export declare function loadCodeLanguage(document: Document, language: CodeLanguage): Promise<CodeHighlighter>;

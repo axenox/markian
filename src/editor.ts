@@ -47,7 +47,7 @@ export class EditorInstance implements MarkianInstance {
   private mode: Mode = 'visual';
   private locked = false;
   private disabled = false;
-  private originalHidden: boolean;
+  private originalHidden: HTMLElement['hidden'];
   private visual?: VisualEngine;
   private raw?: SourceEditor;
   private rawBaseline?: string;
