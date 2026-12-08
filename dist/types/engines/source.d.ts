@@ -5,9 +5,13 @@ export declare class SourceEditor {
     private permissions;
     private highlights;
     private searchHighlights;
+    private wrapping;
+    private lineWrapping;
     private query;
     constructor(element: HTMLElement, value: string, readOnly: boolean, changed: (value: string) => void, selected?: () => void, options?: SourceOptions, convertTabs?: boolean);
     get(): string;
+    getLineWrapping(): boolean;
+    setLineWrapping(value: boolean): void;
     getLanguage(): string;
     setLanguage(language: string): void;
     setHighlights(tokens: readonly SourceToken[]): void;

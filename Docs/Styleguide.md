@@ -32,6 +32,8 @@ Use selected MDI icons for built-in controls; search replacement uses the existi
 
 Clear formatting uses the MDI eraser icon (`clear`) in both pinned and floating controls, keeping it visually distinct from Strikethrough.
 
+Line wrap uses the MDI wrap icon (`wrap`) and a pressed state while enabled. Wrapping is presentation-only; turning it off allows local horizontal scrolling without changing saved text.
+
 Built-in editor labels, tooltips, accessible names, dialog text, loading states and Help use the owning instance's translation lookup. Visible captions and accessible names must stay consistent. Keep uppercase dotted keys out of ordinary UI except as an intentional missing-translation signal. English remains the fallback; longer translations must use the same shared overflow, wrapping and scrolling behavior rather than smaller text or separate controls. See [translations](Configuration.md#translations). Do not translate document/provider content automatically.
 
 ## Toolbar and Menus

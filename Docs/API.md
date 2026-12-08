@@ -160,6 +160,7 @@ Core block commands act on the fence containing the Visual caret or text selecti
 | Command ID | Behavior |
 | --- | --- |
 | `code:copy` | Copy the complete literal block body as plain text, without fence markers. Available when read-only/disabled; clipboard rejection rejects `execute()`. No selection, value or history change. |
+| `code:wrap` | Toggle line wrapping for the active Visual code block. On by default; available when read-only/disabled. Presentation only, with no value or history change. |
 | `code:delete` | Remove the complete fence as one undoable edit and return document focus. Blocked when read-only/disabled. |
 
 Renderer actions share these operations. The [caret toolbar](Styleguide.md#caret-toolbar) chapter owns button placement and defaults.
@@ -220,7 +221,7 @@ Configured templates register `template:<id>` commands for Visual/Source and a `
 
 `BlockSession` exposes readonly `target`, `get(): string`, `set(value: string): void`, `getLanguage(): string`, and `setLanguage(language: string): void`. Setting requires the active editable block view. Languages are empty for an unlabelled fence or at most 80 letters/digits/underscore/plus/hash/dot/hyphen characters. Help may suspend that session but cannot mutate it. The editor's `get()` projects the full document with its text and language drafts before commit. Conflicts retain drafts rather than overwriting changed documents.
 
-`SourceOptions` is `{ tabWidth?: number, label?: string, language?: string, onLanguageChange?: (language: string) => void }`. Defaults are the owning editor's `tabWidth` (4 unless configured), label `Markdown source`, empty language, and no language callback. A local tab width overrides the editor setting and must be an integer from 1-8. Tab inserts spaces to a tab stop or indents selected lines; Shift+Tab outdents. Newly typed or pasted tabs expand to spaces, while initial content is preserved. Text uses `changed`; language changes notify `onLanguageChange`, including local undo/redo. Bind both to the owning block session when supporting editable fence metadata.
+`SourceOptions` is `{ tabWidth?: number, lineWrapping?: boolean, label?: string, language?: string, onLanguageChange?: (language: string) => void }`. Defaults are the owning editor's `tabWidth` (4 unless configured), line wrapping off, label `Markdown source`, empty language, and no language callback. A local tab width overrides the editor setting and must be an integer from 1-8. Tab inserts spaces to a tab stop or indents selected lines; Shift+Tab outdents. Newly typed or pasted tabs expand to spaces, while initial content is preserved. Text uses `changed`; language changes notify `onLanguageChange`, including local undo/redo. Bind both to the owning block session when supporting editable fence metadata.
 
 ### Source Handles
 
@@ -228,6 +229,7 @@ Configured templates register `template:<id>` commands for Visual/Source and a `
 | --- | --- | --- |
 | `get()` | `string` | Current source text. |
 | `getLanguage()` / `setLanguage(language: string)` | `string` / `void` | Read or undoably change local language metadata; changing requires active editable source. |
+| `getLineWrapping()` / `setLineWrapping(value: boolean)` | `boolean` / `void` | Read or change presentation-only wrapping. Changing requires an active source surface, but works when read-only/disabled and adds no content events or history. |
 | `setHighlights(tokens: readonly SourceToken[])` | `void` | Replace presentation-only token spans without content events/history. Tokens contain valid source offsets and bounded `tok-*` classes. |
 | `search(options: SearchOptions)` | `readonly SearchMatch[]` | Search this source buffer. |
 | `select(from: number, to?: number)` | `void` | Select source offsets; omitted end means a caret. |

@@ -538,6 +538,13 @@ export class EditorInstance implements MarkianInstance {
       get: () => source.get(),
       getLanguage: () => source.getLanguage(),
       setLanguage: language => { if (editable()) source.setLanguage(language); },
+      getLineWrapping: () => source.getLineWrapping(),
+      setLineWrapping: value => {
+        if (!disposed && this.frames.at(-1)?.element.contains(element)) {
+          source.setLineWrapping(value);
+          this.refreshToolbar();
+        }
+      },
       setHighlights: tokens => { if (!disposed) source.setHighlights(tokens); },
       search: options => source.search(options),
       select: (from, to) => source.select(from, to),
@@ -1038,7 +1045,7 @@ export class EditorInstance implements MarkianInstance {
     if (!selection || cells || (selection.empty && !inCode && !contextual) || this.readOnly && !inCode || this.searchElement || this.destination) { this.floating.hidden = true; return; }
     if (inTable && selection.empty) { this.floating.hidden = true; return; }
     const proseItems = this.options.floatingToolbar ?? ['bold', 'italic', 'code', 'strike', 'link', 'clear'];
-    const groups = inCode ? [['code:expand', 'code:copy', ...(this.readOnly ? [] : ['code:delete'])]] : [proseItems];
+    const groups = inCode ? [['code:expand', 'code:wrap', 'code:copy', ...(this.readOnly ? [] : ['code:delete'])]] : [proseItems];
     for (const items of groups) {
       const buttons: HTMLButtonElement[] = [];
       for (const id of items) {
@@ -1264,6 +1271,23 @@ export class EditorInstance implements MarkianInstance {
     for (const id of ['undo', 'redo']) add(id, t(`TOOLBAR.${id.toUpperCase()}`), id, true, ['visual', 'raw'], () => {
       if (this.mode === 'raw') this.raw![id as 'undo' | 'redo']();
       else { const view = this.visual!.view; (id === 'undo' ? undo : redo)(view.state, view.dispatch); }
+    });
+    this.commands.insert({
+      id: 'code:wrap', label: t('CODE.WRAP'), icon: 'wrap', views: ['visual'],
+      enabled: () => this.visual?.view.state.selection.$from.parent.type.name === 'code_block',
+      active: () => {
+        const view = this.visual?.view;
+        if (view?.state.selection.$from.parent.type.name !== 'code_block') return false;
+        const block = view.nodeDOM(view.state.selection.$from.before());
+        return block instanceof HTMLElement && !block.classList.contains('markian-code-nowrap');
+      },
+      run: () => {
+        const view = this.visual!.view;
+        const block = view.nodeDOM(view.state.selection.$from.before());
+        if (!(block instanceof HTMLElement)) throw new Error('The active code block has no presentation surface.');
+        block.classList.toggle('markian-code-nowrap');
+        this.refreshFloating();
+      },
     });
     this.commands.insert({
       id: 'code:copy', label: t('CODE.COPY'), icon: 'copy', views: ['visual'],

@@ -18,11 +18,15 @@ export class SourceEditor {
   private permissions = new Compartment();
   private highlights = new Compartment();
   private searchHighlights = new Compartment();
+  private wrapping = new Compartment();
+  private lineWrapping: boolean;
   private query: SearchOptions = { query: '' };
 
   constructor(element: HTMLElement, value: string, readOnly: boolean, changed: (value: string) => void, selected: () => void = () => {}, options: SourceOptions = {}, convertTabs = true) {
     const tabWidth = options.tabWidth ?? 4;
     if (!Number.isInteger(tabWidth) || tabWidth < 1 || tabWidth > 8) throw new TypeError('Source tabWidth must be an integer from 1 to 8.');
+    if (options.lineWrapping !== undefined && typeof options.lineWrapping !== 'boolean') throw new TypeError('Source lineWrapping must be a boolean.');
+    this.lineWrapping = options.lineWrapping ?? false;
     this.view = new EditorView({
       parent: element,
       state: EditorState.create({ doc: value, extensions: [
@@ -43,6 +47,7 @@ export class SourceEditor {
         invertedEffects.of(transaction => transaction.effects.some(effect => effect.is(languageEffect)) ? [languageEffect.of(transaction.startState.field(languageField))] : []),
         this.highlights.of([]),
         this.searchHighlights.of([]),
+        this.wrapping.of(this.lineWrapping ? EditorView.lineWrapping : []),
         this.permissions.of(EditorState.readOnly.of(readOnly)),
         EditorView.contentAttributes.of({ 'aria-label': options.label ?? 'Markdown source' }),
         EditorView.updateListener.of(update => {
@@ -56,6 +61,12 @@ export class SourceEditor {
   }
 
   get(): string { return this.view.state.doc.toString(); }
+  getLineWrapping(): boolean { return this.lineWrapping; }
+  setLineWrapping(value: boolean): void {
+    if (typeof value !== 'boolean') throw new TypeError('Source lineWrapping must be a boolean.');
+    this.lineWrapping = value;
+    this.view.dispatch({ effects: this.wrapping.reconfigure(value ? EditorView.lineWrapping : []) });
+  }
   getLanguage(): string { return this.view.state.field(languageField); }
   setLanguage(language: string): void {
     if (!this.view.state.readOnly && language !== this.getLanguage()) this.view.dispatch({ effects: languageEffect.of(language), annotations: isolateHistory.of('full') });

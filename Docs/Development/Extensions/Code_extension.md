@@ -16,4 +16,6 @@ The extension validates external token results before applying them. Source hand
 
 [syntax.css](../../../src/extensions/syntax.css) owns the shared light/dark token palette and is included by each extension's stylesheet. [code.css](../../../src/extensions/code.css) owns the Code workspace and preview controls.
 
+The workspace sets the public source handle's `lineWrapping` option to true and toggles it through `setLineWrapping()`. Its extension-instance flag survives suspended Help presentation. Highlighted blocks use the core-owned fence's `markian-code-nowrap` class, so the renderer and native code-caret toolbar share a block-local choice. Preview-only renderers keep that class on their own surface. These settings are disposable presentation, not session metadata or Markdown.
+
 Highlighting is bounded and debounced. Revision, disposal and lifetime checks reject late asynchronous results. Language-load failures show a diagnostic and Retry without replacing source. Destroying a workspace cancels its pending highlighting and destroys its source handle; language URL caches retain successful compatible assets.

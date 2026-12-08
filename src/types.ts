@@ -105,6 +105,8 @@ export interface SourceHandle {
   get(): string;
   getLanguage(): string;
   setLanguage(language: string): void;
+  getLineWrapping(): boolean;
+  setLineWrapping(value: boolean): void;
   setHighlights(tokens: readonly SourceToken[]): void;
   search(options: SearchOptions): readonly SearchMatch[];
   select(from: number, to?: number): void;
@@ -121,6 +123,7 @@ export interface SourceHandle {
 export interface SourceToken { from: number; to: number; className: string; }
 export interface SourceOptions {
   tabWidth?: number;
+  lineWrapping?: boolean;
   label?: string;
   language?: string;
   onLanguageChange?(language: string): void;

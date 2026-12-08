@@ -116,6 +116,7 @@ export const codeExtension: ExtensionFactory = () => ({
     const find = (id: string) => languages.find(language => language.id === id.toLowerCase() || language.aliases?.includes(id.toLowerCase()));
     const disposers: Disposer[] = [];
     let source: SourceHandle | undefined;
+    let lineWrapping = true;
     const highlight = (value: () => string, language: () => string, apply: (tokens: readonly SourceToken[]) => void, status: HTMLElement): { refresh(): void; dispose(): void } => {
       let revision = 0;
       let disposed = false;
@@ -166,7 +167,7 @@ export const codeExtension: ExtensionFactory = () => ({
           status.append(message, retry);
           element.append(editor, status);
           source = instance.createSourceEditor(editor, session.get(), value => { session.set(value); rendering.refresh(); }, {
-            tabWidth, label: t('CODE.SOURCE'), language: session.getLanguage(),
+            tabWidth, lineWrapping, label: t('CODE.SOURCE'), language: session.getLanguage(),
             onLanguageChange: value => { session.setLanguage(value); rendering.refresh(); },
           });
           const activeSource = source;
@@ -186,6 +187,12 @@ export const codeExtension: ExtensionFactory = () => ({
         disposers.push(instance.getToolbar().insert({ id: `code:${id}`, command: `code:${id}` }, id === 'undo' || id === 'redo' ? 'history' : 'format', id));
       }
       const choices = [{ id: '', label: t('CODE.PLAIN') }, ...languages];
+      disposers.push(instance.getCommands().insert({
+        id: 'code:source-wrap', label: t('CODE.WRAP'), icon: 'wrap', views: ['code'],
+        active: () => source?.getLineWrapping() ?? lineWrapping,
+        run: () => { lineWrapping = !lineWrapping; source?.setLineWrapping(lineWrapping); },
+      }));
+      disposers.push(instance.getToolbar().insert({ id: 'code:source-wrap', command: 'code:source-wrap' }, 'format'));
       for (const language of choices) disposers.push(instance.getCommands().insert({
         id: `code:language:${language.id || 'plain'}`, label: language.label, icon: 'code', views: ['code'], mutates: true,
         active: () => language.id === '' ? !source?.getLanguage() : find(source?.getLanguage() ?? '')?.id === language.id,
@@ -203,6 +210,13 @@ export const codeExtension: ExtensionFactory = () => ({
           const controls = document.createElement('div');
           controls.className = 'markian-floating markian-code-controls';
           if (context && showExpandButton) controls.append(commandButton(document, t('CODE.EXPAND'), 'visual', () => context.open('code')));
+          const surface = element.closest('.markian-fenced-code') ?? element;
+          const wrap = commandButton(document, t('CODE.WRAP'), 'wrap', () => {
+            surface.classList.toggle('markian-code-nowrap');
+            wrap.setAttribute('aria-pressed', String(!surface.classList.contains('markian-code-nowrap')));
+          });
+          wrap.setAttribute('aria-pressed', String(!surface.classList.contains('markian-code-nowrap')));
+          controls.append(wrap);
           controls.append(commandButton(document, t('CODE.RETRY'), 'retry', () => rendering.refresh()));
           if (context) {
             controls.append(commandButton(document, t('CODE.COPY'), 'copy', () => context.copy()));

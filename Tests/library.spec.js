@@ -2533,6 +2533,64 @@ test('W14 selected offline language packs highlight literal source and deduplica
   expect(browserErrors.get(page)).toEqual([]);
 });
 
+for (const [width, theme] of [[960, 'light'], [390, 'dark']]) test(`code line wrapping is pressed by default and stays presentation-only (${theme}, ${width})`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 900 });
+  const body = 'const longValue = "' + 'abcdefghij'.repeat(80) + '";';
+  const markdown = '```javascript\n' + body + '\n```\n\n```custom\n' + body + '\n```';
+  await page.evaluate(async ({ markdown, theme }) => {
+    const host = document.createElement('div');
+    host.style.cssText = 'height:440px;width:340px;max-width:100%';
+    document.querySelector('main').prepend(host);
+    window.wrapEditor = Markian.create(host, { markdown, theme, sidebarVisible: false, extensions: { code: { enabled: true } } });
+    wrapEditor.element.classList.add('wrap-editor');
+    await wrapEditor.ready;
+  }, { markdown, theme });
+  const root = page.locator('.wrap-editor');
+  const block = root.locator('.markian-fenced-code').first();
+  const preview = block.locator('.markian-code-preview > code');
+  await expect(preview.locator('.tok-keyword')).toBeAttached();
+  await block.hover();
+  const renderedWrap = block.getByRole('button', { name: 'Line wrap', exact: true });
+  await expect(renderedWrap).toHaveAttribute('aria-pressed', 'true');
+  const wrappedHeight = (await preview.boundingBox()).height;
+  await renderedWrap.click();
+  await expect(renderedWrap).toHaveAttribute('aria-pressed', 'false');
+  expect((await preview.boundingBox()).height).toBeLessThan(wrappedHeight);
+  await expect.poll(() => preview.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
+  await preview.click({ position: { x: 8, y: 8 } });
+  const floating = root.locator(':scope > .markian-floating');
+  const nativeWrap = floating.getByRole('button', { name: 'Line wrap', exact: true });
+  await expect(nativeWrap).toHaveAttribute('aria-pressed', 'false');
+  await nativeWrap.click();
+  await expect(nativeWrap).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => block.locator(':scope > code').evaluate(element => getComputedStyle(element).whiteSpace)).toBe('pre-wrap');
+  await page.evaluate(() => wrapEditor.execute('code:expand'));
+  const workspaceWrap = await revealCommand(root, 'code:source-wrap');
+  await expect(workspaceWrap).toHaveAttribute('aria-pressed', 'true');
+  const line = root.locator('.markian-code .cm-line').first();
+  const sourceHeight = (await line.boundingBox()).height;
+  await workspaceWrap.click();
+  await expect(workspaceWrap).toHaveAttribute('aria-pressed', 'false');
+  await expect.poll(async () => (await line.boundingBox()).height).toBeLessThan(sourceHeight);
+  await page.evaluate(async () => { await wrapEditor.openView('help'); await wrapEditor.back(); });
+  await expect(workspaceWrap).toHaveAttribute('aria-pressed', 'false');
+  await page.evaluate(() => wrapEditor.setReadOnly(true));
+  await revealCommand(root, 'code:source-wrap');
+  await workspaceWrap.click();
+  await expect(workspaceWrap).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => wrapEditor.get())).toBe(markdown);
+  await page.evaluate(() => wrapEditor.back());
+  const other = root.locator('.markian-fenced-code').last().locator(':scope > code');
+  await other.click({ position: { x: 8, y: 8 } });
+  await expect(nativeWrap).toHaveAttribute('aria-pressed', 'true');
+  await nativeWrap.click();
+  await expect(nativeWrap).toHaveAttribute('aria-pressed', 'false');
+  await expect(block).not.toHaveClass(/markian-code-nowrap/);
+  expect(await page.evaluate(() => wrapEditor.get())).toBe(markdown);
+  await expect(page.locator('[data-markian]').last().locator('.markian-code-nowrap')).toHaveCount(0);
+  expect(browserErrors.get(page)).toEqual([]);
+});
+
 test('XML code blocks have a distinct language choice and preserve source through local history', async ({ page }) => {
   const xml = '<?xml version="1.0"?>\n<app:settings xmlns:app="urn:test" enabled="true"><![CDATA[<raw> & text]]><!-- note --></app:settings>';
   await page.evaluate(value => editor.set('```xml\n' + value + '\n```'), xml);
@@ -5001,6 +5059,8 @@ for (const [width, theme] of [[960, 'light'], [390, 'dark']]) test(`code block t
   const block = root.locator('.ProseMirror pre').first();
   const toolbar = root.getByRole('toolbar', { name: 'Selection commands' });
   await block.locator(':scope > code').click({ position: { x: 10, y: 10 } });
+  await root.evaluate(element => element.scrollIntoView({ block: 'start' }));
+  await root.locator('.markian-visual').evaluate(element => { element.scrollTop = 0; });
   const expectCorner = async () => {
     await expect(toolbar).toBeVisible();
     const bounds = await block.boundingBox();

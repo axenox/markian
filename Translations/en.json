@@ -113,6 +113,7 @@
   "CODE.LANGUAGE_FIELD": "Code block language",
   "CODE.CLOSING_FENCE": "Closing code fence. Press Enter to continue after the block.",
   "CODE.COPY": "Copy code",
+  "CODE.WRAP": "Line wrap",
   "CODE.DELETE": "Delete code block",
   "CODE.EXPAND": "Expand code block",
   "CODE.RETRY": "Retry highlighting",

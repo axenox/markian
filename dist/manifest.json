@@ -139,12 +139,12 @@
   },
   "assets": {
     "extensions/code.css": {
-      "sha256": "2d8125af074ef2a3b8df35971226df1cd3a0a7e4e54456bd0b7dbad6e437091b",
-      "bytes": 2599
+      "sha256": "9048324ace44e0afc48e6c04e076475bc966bdbcc7f284ade00d813e08c0116e",
+      "bytes": 2759
     },
     "extensions/code.min.js": {
-      "sha256": "c98ba49a05fb8eb3f22be90e4af93a8402bf2ced9b55ff128f236b255b1409d0",
-      "bytes": 58953
+      "sha256": "d7bcbecc34782937f56524d96d1a696afa3e9733506791785a7bef7cbdea55e5",
+      "bytes": 59705
     },
     "extensions/languages/css.min.js": {
       "sha256": "3642825bca7d94a21d23b1ed2de246702f456e4e07cd324cad7b3fb01c18e8a5",
@@ -191,8 +191,8 @@
       "bytes": 6582
     },
     "extensions/mermaid.min.js": {
-      "sha256": "d16a97d1a7b448a171e0bf27cd0fc166fe8e7bb6366fa1254c92b6f0fdd7e8e8",
-      "bytes": 93264
+      "sha256": "2622e7df7f884907639da355f871ca1fc5ef5c872b8b3934e6f57de74ac3291a",
+      "bytes": 93427
     },
     "extensions/viewer-mermaid.css": {
       "sha256": "80e0e24b0871d6f3d0f48338004334384059442c8c51b615e1cec69ea5963c62",
@@ -215,15 +215,15 @@
       "bytes": 226563
     },
     "markian.css": {
-      "sha256": "0722ea1707f1f8a603d02d22ea28e845be9646cd6f6d40ba4b9c21dad9903b7f",
-      "bytes": 18020
+      "sha256": "548b0232bb822fcccff1e14b8321355e69508664d9076e2e7d446e1b8cad1d7a",
+      "bytes": 18189
     },
     "markian.min.js": {
-      "sha256": "9e584026973875ab9b9d9fe5d4721decb9ebfaa46775d0f8f283c0c214245db3",
-      "bytes": 1057995
+      "sha256": "739390652f88b09885df5d42f73641e8bcd0c2f983077644d578465382c7753b",
+      "bytes": 1059472
     },
     "sizes.json": {
-      "sha256": "156b0934971625cd71f4e5847fdf1d7dba046bcf66a2eac3458278cf5e8a71bd",
+      "sha256": "d159cf0892b9437a68f0f41d11e8c89fba9091f4645218469a3c224c8774bdeb",
       "bytes": 3349
     },
     "types/browser.d.ts": {
@@ -259,8 +259,8 @@
       "bytes": 1026
     },
     "types/engines/source.d.ts": {
-      "sha256": "ab6bf36ee31e9bac032561cf7d884696a44615bfb00350fe67f04b69ef9197c2",
-      "bytes": 1189
+      "sha256": "8bc6b4d717f67d936f82c06de706c40592895f3dd82b54cc796d258eb0d37176",
+      "bytes": 1312
     },
     "types/engines/table-controls.d.ts": {
       "sha256": "e0fdf537efd98509868fe069e0f7fb23d7e9114929120b7c00df67586f64c403",
@@ -347,8 +347,8 @@
       "bytes": 767
     },
     "types/types.d.ts": {
-      "sha256": "42b1cfedc61b830fcaf5d05c65dfcff07a486b10ae08fa7554314afb4001c88a",
-      "bytes": 9028
+      "sha256": "338f0bca7d10f52e14abfdfc15d4f1a39cf1a1a9a4d7d91933c2e008bebaeae5",
+      "bytes": 9131
     },
     "types/ui/panels.d.ts": {
       "sha256": "5e89ad8e6d292e4530dc57512fa72cdca2ceec8e61512fc2ed4ff5ddbe96a1ab",

@@ -77,13 +77,15 @@ With Mermaid enabled, a newly typed fence stays in direct editing until the sele
 
 | Context | Default controls |
 | --- | --- |
-| Ordinary editable code fence in Visual | Copy code, Delete code block. These core actions work for plain-text and unknown-language fences without an extension. |
-| Code extension | By default, adds Expand code block before the core block actions. `showExpandButton: false` omits that command and its buttons. Top-level inactive highlighted fences use their own hover/focus toolbar: Expand code block when enabled, Retry highlighting, Copy code, Delete code block. |
+| Ordinary editable code fence in Visual | Line wrap, Copy code, Delete code block. These core actions work for plain-text and unknown-language fences without an extension. |
+| Code extension | Adds workspace navigation and highlighted-block controls; see the [Code guide](../../Extensions/Code.md). |
 | Mermaid extension | Replaces the fence presentation with a diagram and its own toolbar: Edit diagram, Zoom in, Zoom out, Reset diagram view, Retry diagram, Copy code, Delete code block. Target-aware block actions are available for top-level diagrams only. |
 
 Inside an editable fence, a caret or partial text selection offers whole-block actions instead of prose formatting; native inline typing stays available. Anchor this toolbar inside the block's top-right corner, with a 4px inset, rather than beside the caret. Keep it attached while the caret moves or the document scrolls; hide it when that corner is outside the visible editing surface. Constrain its width to the visible block area and retain horizontal scrolling for narrow blocks.
 
 Copy code copies the complete literal block body, including indentation and line breaks, without Markdown fence markers or rendered HTML/SVG. It does not change the document, selection, or undo history. It remains available when read-only or disabled. Clipboard access requires browser permission and a secure context; failures are reported through the editor.
+
+Line wrap starts pressed and toggles `markian-code-nowrap` on the owning fence DOM. Wrapped code uses `pre-wrap` with arbitrary long-token breaks; unwrapped code uses `pre` and local horizontal scrolling. Each node view retains its own setting across presentation refreshes, without transactions, selection changes or history. Read-only/disabled state still allows this display control.
 
 Delete code block removes the entire fence as one undoable edit and returns focus to the document. Hide mutating block actions when read-only or disabled, while retaining inspection and copying. Keep Copy immediately before Delete when both are present. Block actions are not added to Preview or a dedicated block workspace.
 

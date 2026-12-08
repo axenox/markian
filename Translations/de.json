@@ -113,6 +113,7 @@
   "CODE.LANGUAGE_FIELD": "Sprache des Codeblocks",
   "CODE.CLOSING_FENCE": "Ende des Codeblocks. Drücken Sie Enter, um nach dem Block fortzufahren.",
   "CODE.COPY": "Code kopieren",
+  "CODE.WRAP": "Zeilenumbruch",
   "CODE.DELETE": "Codeblock löschen",
   "CODE.EXPAND": "Codeblock erweitern",
   "CODE.RETRY": "Syntaxhervorhebung erneut versuchen",
