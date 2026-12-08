@@ -219,11 +219,11 @@
       "bytes": 18217
     },
     "markian.min.js": {
-      "sha256": "739390652f88b09885df5d42f73641e8bcd0c2f983077644d578465382c7753b",
-      "bytes": 1059472
+      "sha256": "58d047025178d11183ba69498e29fa547794e3391c01369ba68771958cfd89a9",
+      "bytes": 1059634
     },
     "sizes.json": {
-      "sha256": "77dedd2b5671dd9f4e0e1982162ea5a13b0c7d7da1822b2ec82c0f14279f2235",
+      "sha256": "69b06a3afa05039469fb12729f95870e99919728a51d55edc39be546316c6239",
       "bytes": 3349
     },
     "types/browser.d.ts": {

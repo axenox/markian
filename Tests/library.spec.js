@@ -1538,16 +1538,18 @@ test('overflow commands close their disclosures before destination dialogs', asy
   await expect(root.locator('.ProseMirror h3')).toBeVisible();
 });
 
-test('default toolbar groups formatting, lists and modes and keeps fixed controls outside More', async ({ page }) => {
+test('default toolbar groups formatting, lists and view toggles and keeps fixed controls outside More', async ({ page }) => {
   const root = page.locator('[data-markian]').first();
   const endCommands = () => root.locator('.markian-toolbar > [data-command]').evaluateAll(buttons => buttons.slice(-3).map(button => button.dataset.command));
   expect(await endCommands()).toEqual(['search', 'fullscreen', 'outline']);
   await expect(root.locator('.markian-toolbar > [data-command="bold"]')).toHaveCount(0);
   await expect(root.locator('[data-toolbar-item="formatting"] + [data-command="clear"]')).toHaveCount(1);
-  for (const name of ['Formatting', 'Lists', 'View mode']) await expect(root.locator(`summary[aria-label="${name}"]`)).toHaveCount(1);
+  for (const name of ['Formatting', 'Lists']) await expect(root.locator(`summary[aria-label="${name}"]`)).toHaveCount(1);
+  await expect(root.locator('summary[aria-label="View mode"]')).toHaveCount(0);
   await (await revealCommand(root, 'source')).click();
   await expect(root).toHaveAttribute('data-view', 'raw');
-  await expect(root.locator('summary[aria-label="View mode"]')).toHaveCount(1);
+  await expect(root.locator('[data-command="source"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(root.locator('[data-command="preview"]')).toHaveAttribute('aria-pressed', 'false');
   await root.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(root).toHaveAttribute('data-view', 'visual');
   await page.setViewportSize({ width: 390, height: 900 });
@@ -1647,36 +1649,37 @@ for (const [width, theme] of [[1440, 'light'], [390, 'dark']]) test(`text style 
   expect(browserErrors.get(page)).toEqual([]);
 });
 
-for (const [width, theme] of [[1440, 'light'], [390, 'dark']]) test(`view menu stays in the document group across source and preview (${theme}, ${width})`, async ({ page }, testInfo) => {
+for (const [width, theme] of [[1440, 'light'], [390, 'dark']]) test(`view toggles stay exclusive across source and preview (${theme}, ${width})`, async ({ page }, testInfo) => {
   await page.setViewportSize({ width, height: 900 });
   await page.evaluate(theme => editor.setTheme(theme), theme);
   const root = page.locator('[data-markian]').first();
-  const menu = root.locator('[data-toolbar-item="modes"]');
+  const source = root.locator('[data-command="source"]');
+  const preview = root.locator('[data-command="preview"]');
   const original = await page.evaluate(() => editor.get());
   const secondary = await page.evaluate(() => ({ value: window.secondary.get(), view: window.secondary.activeView }));
-  const checkMenu = async () => {
-    await expect(menu).toHaveCount(1);
-    expect(await menu.evaluate(element => {
+  const checkToggles = async view => {
+    await expect(source).toHaveAttribute('aria-pressed', String(view === 'raw'));
+    await expect(preview).toHaveAttribute('aria-pressed', String(view === 'preview'));
+    expect(await source.evaluate(element => {
       const previous = element.previousElementSibling;
       const following = [];
       for (let next = element.nextElementSibling; next && next.getAttribute('role') !== 'separator'; next = next.nextElementSibling) {
-        following.push(next.getAttribute('data-command'));
+        if (next.hasAttribute('data-command')) following.push(next.getAttribute('data-command'));
       }
       return { startsGroup: !previous || previous.getAttribute('role') === 'separator', following };
-    })).toEqual({ startsGroup: true, following: await root.locator('[data-command="clear"]').count() ? ['clear', 'copy', 'help'] : ['copy', 'help'] });
-    await revealCommand(root, 'visual');
-    await expect(menu.locator('summary')).toBeVisible();
-    await menu.locator('[data-command="visual"]').focus();
-    await page.keyboard.press('Escape');
-    await expect(menu.locator('summary')).toBeFocused();
+    })).toEqual({ startsGroup: true, following: ['preview', 'copy', 'help'] });
+    await revealCommand(root, 'source');
+    await expect(source).toBeVisible();
+    await source.focus();
+    await expect(source).toBeFocused();
     await expect(root).toHaveJSProperty('scrollWidth', await root.evaluate(element => element.clientWidth));
   };
-  await checkMenu();
-  for (const [command, view] of [['source', 'raw'], ['preview', 'preview'], ['source', 'raw'], ['visual', 'visual'], ['preview', 'preview']]) {
+  await checkToggles('visual');
+  for (const [command, view] of [['source', 'raw'], ['source', 'visual'], ['preview', 'preview'], ['source', 'raw'], ['preview', 'preview'], ['preview', 'visual'], ['preview', 'preview']]) {
     await (await revealCommand(root, command)).click();
     await expect(root).toHaveAttribute('data-view', view);
-    await checkMenu();
-    if (view === 'raw' || view === 'preview') await root.screenshot({ path: testInfo.outputPath(`view-menu-${view}.png`) });
+    await checkToggles(view);
+    if (view === 'raw' || view === 'preview') await root.screenshot({ path: testInfo.outputPath(`view-toggle-${view}.png`) });
   }
   await root.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(root).toHaveAttribute('data-view', 'visual');
@@ -1799,7 +1802,7 @@ test('secondary toolbars share main control order and keep Back separate', async
     await page.evaluate(view => editor.execute(view), view);
     await expect(toolbar.locator(':scope > :first-child')).toHaveAttribute('aria-label', 'Back');
     await expect(toolbar.locator(':scope > :nth-child(2)')).toHaveAttribute('role', 'separator');
-    await expect(root.locator('summary[aria-label="View mode"]')).toHaveCount(['source', 'preview'].includes(view) ? 1 : 0);
+    for (const command of ['source', 'preview']) await expect(root.locator(`[data-command="${command}"]`)).toHaveCount(['source', 'preview'].includes(view) ? 1 : 0);
     const commands = await toolbar.locator(':scope > [data-command]').evaluateAll(buttons => buttons.map(button => button.dataset.command));
     const ending = view === 'source' ? ['search', 'fullscreen', 'outline'] : ['search', 'fullscreen'];
     expect(commands.slice(-ending.length)).toEqual(ending);

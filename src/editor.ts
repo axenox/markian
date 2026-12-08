@@ -853,7 +853,7 @@ export class EditorInstance implements MarkianInstance {
     };
     const render = (entry: ToolbarEntry): HTMLElement | null => {
       const item = typeof entry === 'string' ? registered.find(candidate => candidate.id === entry) ?? { id: entry, command: entry } : entry;
-      if (hasBack && !['raw', 'preview'].includes(this.activeView) && item.id === 'modes') return null;
+      if (hasBack && !['raw', 'preview'].includes(this.activeView) && ['modes', 'source', 'preview'].includes(item.id)) return null;
       const command = this.commands.items().find(candidate => candidate.id === (item.command ?? item.id));
       if (command && !command.views.includes('*') && !command.views.includes(this.activeView) && !item.items) return null;
       if (!command && !item.items) {
@@ -1345,11 +1345,23 @@ export class EditorInstance implements MarkianInstance {
     add('raw', t('TOOLBAR.RAW'), 'raw', false, ['visual'], () => this.setMode('raw'));
     for (const [id, mode] of [['visual', 'visual'], ['source', 'raw']] as const) {
       this.commands.insert({ id, label: t(`VIEW.${mode.toUpperCase()}`), icon: id === 'source' ? 'raw' : 'visual', views: ['visual', 'raw', 'preview'], active: () => this.activeView === mode,
-        run: () => { if (this.activeView === 'preview') this.back(); this.setMode(mode); },
+        run: () => {
+          const nextMode = id === 'source' && this.activeView === 'raw' ? 'visual' : mode;
+          if (this.activeView === 'preview') this.back();
+          this.setMode(nextMode);
+        },
       });
     }
     const allViews = ['*'];
-    add('preview', t('VIEW.PREVIEW'), 'preview', false, allViews, () => { if (this.activeView !== 'preview') this.openView('preview'); });
+    this.commands.insert({ id: 'preview', label: t('VIEW.PREVIEW'), icon: 'preview', views: allViews, active: () => this.activeView === 'preview',
+      run: () => {
+        if (this.activeView !== 'preview') this.openView('preview');
+        else {
+          this.back();
+          if (!this.frames.length && this.mode === 'raw') this.setMode('visual');
+        }
+      },
+    });
     add('help', t('VIEW.HELP'), 'help', false, allViews, () => { if (this.activeView !== 'help') this.openView('help'); });
     add('copy', t('TOOLBAR.COPY'), 'copy', false, allViews, async () => { await this.host.ownerDocument.defaultView!.navigator.clipboard.writeText(this.get()); });
     add('fullscreen', t('TOOLBAR.FULLSCREEN'), 'fullscreen', false, allViews, () => this.toggleFullscreen());

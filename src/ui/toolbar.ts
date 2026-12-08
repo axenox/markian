@@ -12,8 +12,7 @@ export const defaultToolbar: readonly ToolbarEntry[] = [
   ] },
   { id: 'insert', type: 'group', items: ['code', 'codeblock', 'quotes', 'link', 'image', 'table', 'rule'] },
   { id: 'document', type: 'group', items: [
-    { id: 'modes', type: 'menu', label: 'TOOLBAR.MODES', icon: 'preview', items: ['visual', 'source', 'preview'] },
-    'copy', 'help',
+    'source', 'preview', 'copy', 'help',
   ] },
   { id: 'utilities', type: 'group', align: 'opposite', items: ['search', 'fullscreen', 'outline'] },
 ];

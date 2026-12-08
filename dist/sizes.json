@@ -2,9 +2,9 @@
   "compression": "Independent resources; gzip level 9, Brotli default quality 11. Bytes, not KiB. No editor or viewer optional features enabled in baseline totals.",
   "assets": {
     "markian.min.js": {
-      "bytes": 1059472,
-      "gzip": 331847,
-      "brotli": 277437
+      "bytes": 1059634,
+      "gzip": 331874,
+      "brotli": 277434
     },
     "markian.css": {
       "bytes": 18217,
@@ -119,9 +119,9 @@
   },
   "totals": {
     "editor": {
-      "bytes": 1081242,
-      "gzip": 336775,
-      "brotli": 281698
+      "bytes": 1081404,
+      "gzip": 336802,
+      "brotli": 281695
     },
     "viewer": {
       "bytes": 235352,
@@ -129,9 +129,9 @@
       "brotli": 64220
     },
     "combined": {
-      "bytes": 1316594,
-      "gzip": 411317,
-      "brotli": 345918
+      "bytes": 1316756,
+      "gzip": 411344,
+      "brotli": 345915
     }
   },
   "budget": {
