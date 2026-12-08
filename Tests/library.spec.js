@@ -2865,8 +2865,12 @@ for (const theme of ['light', 'dark']) for (const width of [1440, 390]) {
     const button = root.locator('[data-command="fullscreen"]');
     await expect(button).toHaveAccessibleName('Maximize');
     const originalIcon = await button.locator('path').getAttribute('d');
+    const originalBounds = await root.boundingBox();
     await button.click();
     await expect(root).toHaveClass(/markian-fullscreen/);
+    await expect(root).toHaveCSS('position', 'fixed');
+    await expect(root).toHaveCSS('min-height', '0px');
+    expect(await root.boundingBox()).toEqual({ x: 12, y: 12, width: width - 24, height: 876 });
     await expect(button).toHaveAccessibleName('Restore original size');
     await expect(button).toHaveAttribute('title', 'Restore original size');
     await expect(button).toHaveAttribute('aria-pressed', 'true');
@@ -2878,6 +2882,7 @@ for (const theme of ['light', 'dark']) for (const width of [1440, 390]) {
     await expect(button).toHaveAccessibleName('Restore original size');
     await button.click();
     await expect(root).not.toHaveClass(/markian-fullscreen/);
+    expect(await root.boundingBox()).toEqual(originalBounds);
     await expect(button).toHaveAccessibleName('Maximize');
     await expect(button.locator('path')).toHaveAttribute('d', originalIcon);
     await button.click();

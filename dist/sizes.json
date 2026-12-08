@@ -7,9 +7,9 @@
       "brotli": 277437
     },
     "markian.css": {
-      "bytes": 18189,
-      "gzip": 3888,
-      "brotli": 3425
+      "bytes": 18217,
+      "gzip": 3893,
+      "brotli": 3427
     },
     "markdown-github.css": {
       "bytes": 3553,
@@ -22,9 +22,9 @@
       "brotli": 62414
     },
     "markian-viewer.css": {
-      "bytes": 8761,
-      "gzip": 2115,
-      "brotli": 1802
+      "bytes": 8789,
+      "gzip": 2121,
+      "brotli": 1806
     },
     "extensions/viewer-mermaid.min.js": {
       "bytes": 4373,
@@ -119,19 +119,19 @@
   },
   "totals": {
     "editor": {
-      "bytes": 1081214,
-      "gzip": 336770,
-      "brotli": 281696
+      "bytes": 1081242,
+      "gzip": 336775,
+      "brotli": 281698
     },
     "viewer": {
-      "bytes": 235324,
-      "gzip": 74536,
-      "brotli": 64216
+      "bytes": 235352,
+      "gzip": 74542,
+      "brotli": 64220
     },
     "combined": {
-      "bytes": 1316538,
-      "gzip": 411306,
-      "brotli": 345912
+      "bytes": 1316594,
+      "gzip": 411317,
+      "brotli": 345918
     }
   },
   "budget": {
