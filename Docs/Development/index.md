@@ -16,6 +16,8 @@ Open <http://127.0.0.1:5195/>. The demo loads prebuilt `dist` assets, not source
 
 Keep one stable preview URL. Identify a process occupying the port before selecting another. Stop an owned preview before rebuilding, then restart it on the same port: cached transformed distribution files must not become false validation evidence. Test servers are separate. Do not kill unrelated processes.
 
+For dependency updates, keep exact versions in `package.json` and refresh `package-lock.json` with npm. Rebuild the prebuilt assets and bundle registry, then run focused checks for the affected behavior. Review generated files alongside the dependency changes; see [bundled third-party licenses](#bundled-third-party-licenses).
+
 ## Coding Principles
 
 - Write strict TypeScript; use `unknown` and narrow untrusted boundary data instead of `any`.

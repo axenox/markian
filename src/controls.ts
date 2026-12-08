@@ -48,7 +48,7 @@ function svgIcon(document: Document, source: string): SVGElement {
     ALLOW_ARIA_ATTR: false,
     RETURN_DOM_FRAGMENT: true,
   });
-  const clean = fragment.firstElementChild;
+  const clean = fragment?.firstElementChild;
   if (!clean || clean.localName !== 'svg' || !clean.querySelector('path, circle, ellipse, rect, line, polyline, polygon')) throw new TypeError('SVG icons must contain a supported static shape.');
   const svg = document.importNode(clean, true) as unknown as SVGElement;
   for (const element of [svg, ...svg.querySelectorAll('*')]) {

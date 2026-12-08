@@ -2,9 +2,9 @@
   "compression": "Independent resources; gzip level 9, Brotli default quality 11. Bytes, not KiB. No editor or viewer optional features enabled in baseline totals.",
   "assets": {
     "markian.min.js": {
-      "bytes": 1031028,
-      "gzip": 322840,
-      "brotli": 270087
+      "bytes": 1057995,
+      "gzip": 331521,
+      "brotli": 277073
     },
     "markian.css": {
       "bytes": 18020,
@@ -17,9 +17,9 @@
       "brotli": 834
     },
     "markian-viewer.min.js": {
-      "bytes": 221656,
-      "gzip": 70851,
-      "brotli": 61195
+      "bytes": 226563,
+      "gzip": 72421,
+      "brotli": 62414
     },
     "markian-viewer.css": {
       "bytes": 8761,
@@ -27,9 +27,9 @@
       "brotli": 1802
     },
     "extensions/viewer-mermaid.min.js": {
-      "bytes": 4376,
-      "gzip": 1972,
-      "brotli": 1686
+      "bytes": 4373,
+      "gzip": 1969,
+      "brotli": 1690
     },
     "extensions/viewer-mermaid.css": {
       "bytes": 1230,
@@ -37,9 +37,9 @@
       "brotli": 309
     },
     "extensions/mermaid.min.js": {
-      "bytes": 91828,
-      "gzip": 35091,
-      "brotli": 30502
+      "bytes": 93264,
+      "gzip": 35805,
+      "brotli": 31070
     },
     "extensions/mermaid.css": {
       "bytes": 6582,
@@ -47,9 +47,9 @@
       "brotli": 1239
     },
     "extensions/code.min.js": {
-      "bytes": 57512,
-      "gzip": 22956,
-      "brotli": 19691
+      "bytes": 58953,
+      "gzip": 23624,
+      "brotli": 20349
     },
     "extensions/code.css": {
       "bytes": 2599,
@@ -67,71 +67,71 @@
       "brotli": 3746
     },
     "extensions/languages/javascript.min.js": {
-      "bytes": 27938,
-      "gzip": 10735,
-      "brotli": 9763
+      "bytes": 27929,
+      "gzip": 10726,
+      "brotli": 9728
     },
     "extensions/languages/typescript.min.js": {
-      "bytes": 29195,
-      "gzip": 11128,
-      "brotli": 10122
+      "bytes": 29186,
+      "gzip": 11118,
+      "brotli": 10118
     },
     "extensions/languages/json.min.js": {
-      "bytes": 22193,
-      "gzip": 8732,
-      "brotli": 7920
+      "bytes": 22184,
+      "gzip": 8723,
+      "brotli": 7940
     },
     "extensions/languages/css.min.js": {
-      "bytes": 33639,
-      "gzip": 12663,
-      "brotli": 11288
+      "bytes": 33630,
+      "gzip": 12654,
+      "brotli": 11291
     },
     "extensions/languages/html.min.js": {
-      "bytes": 23480,
-      "gzip": 9087,
-      "brotli": 8242
+      "bytes": 23471,
+      "gzip": 9077,
+      "brotli": 8240
     },
     "extensions/languages/xml.min.js": {
-      "bytes": 23478,
-      "gzip": 9090,
-      "brotli": 8246
+      "bytes": 23469,
+      "gzip": 9080,
+      "brotli": 8259
     },
     "extensions/languages/php.min.js": {
-      "bytes": 27713,
-      "gzip": 10667,
-      "brotli": 9642
+      "bytes": 27704,
+      "gzip": 10658,
+      "brotli": 9669
     },
     "extensions/languages/sql.min.js": {
-      "bytes": 27170,
-      "gzip": 10784,
-      "brotli": 9687
+      "bytes": 27161,
+      "gzip": 10776,
+      "brotli": 9700
     },
     "extensions/languages/python.min.js": {
-      "bytes": 24934,
-      "gzip": 9751,
-      "brotli": 8845
+      "bytes": 24925,
+      "gzip": 9743,
+      "brotli": 8872
     },
     "extensions/languages/yaml.min.js": {
-      "bytes": 23447,
-      "gzip": 9138,
-      "brotli": 8305
+      "bytes": 23438,
+      "gzip": 9129,
+      "brotli": 8284
     }
   },
   "totals": {
     "editor": {
-      "bytes": 1052601,
-      "gzip": 327741,
-      "brotli": 274324
+      "bytes": 1079568,
+      "gzip": 336422,
+      "brotli": 281310
     },
     "viewer": {
-      "bytes": 230417,
-      "gzip": 72966,
-      "brotli": 62997
+      "bytes": 235324,
+      "gzip": 74536,
+      "brotli": 64216
     },
     "combined": {
-      "bytes": 1283018,
-      "gzip": 400707,
-      "brotli": 337321
+      "bytes": 1314892,
+      "gzip": 410958,
+      "brotli": 345526
     }
   },
   "budget": {

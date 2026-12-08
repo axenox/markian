@@ -260,7 +260,7 @@ test('Unicode headings have deterministic unique anchors', () => {
 });
 
 test('softbreak presentation never changes fenced code', () => {
-  assert.match(renderMarkdown('first\nsecond\n\n```text\none\ntwo\n```', true), /first<br>second/);
+  assert.match(renderMarkdown('first\nsecond\n\n```text\none\ntwo\n```', true), /first<br>\n?second/);
   assert.match(renderMarkdown('```text\none\ntwo\n```', true), /one\ntwo/);
 });
 

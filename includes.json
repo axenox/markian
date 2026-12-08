@@ -45,7 +45,7 @@
     },
     {
         "name": "npm-asset/codemirror--commands",
-        "version": "6.11.1",
+        "version": "6.11.2",
         "license": [
             "MIT"
         ],
@@ -67,7 +67,7 @@
     },
     {
         "name": "npm-asset/codemirror--search",
-        "version": "6.7.2",
+        "version": "6.7.3",
         "license": [
             "MIT"
         ],
@@ -89,7 +89,7 @@
     },
     {
         "name": "npm-asset/codemirror--view",
-        "version": "6.43.15",
+        "version": "6.44.2",
         "license": [
             "MIT"
         ],
@@ -145,7 +145,7 @@
     },
     {
         "name": "npm-asset/dompurify",
-        "version": "3.4.17",
+        "version": "3.5.1",
         "license": [
             "(MPL-2.0 OR Apache-2.0)"
         ],
@@ -213,7 +213,7 @@
     },
     {
         "name": "npm-asset/hast-util-to-html",
-        "version": "9.0.5",
+        "version": "9.0.7",
         "license": [
             "MIT"
         ],
@@ -269,7 +269,7 @@
     },
     {
         "name": "npm-asset/lezer--common",
-        "version": "1.5.4",
+        "version": "1.5.7",
         "license": [
             "MIT"
         ],
@@ -314,7 +314,7 @@
     },
     {
         "name": "npm-asset/markdown-table",
-        "version": "3.0.4",
+        "version": "3.1.0",
         "license": [
             "MIT"
         ],
@@ -336,7 +336,7 @@
     },
     {
         "name": "npm-asset/mdast-util-find-and-replace",
-        "version": "3.0.4",
+        "version": "3.0.5",
         "license": [
             "MIT"
         ],
@@ -380,12 +380,12 @@
     },
     {
         "name": "npm-asset/mdast-util-gfm-autolink-literal",
-        "version": "2.0.1",
+        "version": "2.1.2",
         "license": [
             "MIT"
         ],
         "license_text": {
-            "MIT": "(The MIT License)\n\nCopyright (c) 2020 Titus Wormer <tituswormer@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n'Software'), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+            "MIT": "(The MIT License)\n\nCopyright (c) Titus Wormer <tituswormer@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n'Software'), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
         },
         "description": "mdast extension to parse and serialize GFM autolink literals"
     },
@@ -413,23 +413,23 @@
     },
     {
         "name": "npm-asset/mdast-util-gfm-table",
-        "version": "2.0.0",
+        "version": "2.0.1",
         "license": [
             "MIT"
         ],
         "license_text": {
-            "MIT": "(The MIT License)\n\nCopyright (c) 2020 Titus Wormer <tituswormer@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n'Software'), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+            "MIT": "(The MIT License)\n\nCopyright (c) Titus Wormer <tituswormer@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n'Software'), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
         },
         "description": "mdast extension to parse and serialize GFM tables"
     },
     {
         "name": "npm-asset/mdast-util-gfm-task-list-item",
-        "version": "2.0.0",
+        "version": "2.0.1",
         "license": [
             "MIT"
         ],
         "license_text": {
-            "MIT": "(The MIT License)\n\nCopyright (c) 2020 Titus Wormer <tituswormer@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n'Software'), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+            "MIT": "(The MIT License)\n\nCopyright (c) Titus Wormer <tituswormer@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n'Software'), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
         },
         "description": "mdast extension to parse and serialize GFM task list items"
     },
@@ -446,18 +446,18 @@
     },
     {
         "name": "npm-asset/mdast-util-to-hast",
-        "version": "13.2.1",
+        "version": "13.2.2",
         "license": [
             "MIT"
         ],
         "license_text": {
-            "MIT": "(The MIT License)\n\nCopyright (c) 2016 Titus Wormer <tituswormer@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n'Software'), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+            "MIT": "(The MIT License)\n\nCopyright (c) Titus Wormer <tituswormer@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n'Software'), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
         },
         "description": "mdast utility to transform to hast"
     },
     {
         "name": "npm-asset/mdast-util-to-markdown",
-        "version": "2.2.1",
+        "version": "2.2.6",
         "license": [
             "MIT"
         ],
@@ -777,7 +777,7 @@
     },
     {
         "name": "npm-asset/milkdown--core",
-        "version": "7.22.3",
+        "version": "7.24.0",
         "license": [
             "MIT"
         ],
@@ -787,7 +787,7 @@
     },
     {
         "name": "npm-asset/milkdown--ctx",
-        "version": "7.22.3",
+        "version": "7.24.0",
         "license": [
             "MIT"
         ],
@@ -797,7 +797,7 @@
     },
     {
         "name": "npm-asset/milkdown--exception",
-        "version": "7.22.3",
+        "version": "7.24.0",
         "license": [
             "MIT"
         ],
@@ -807,7 +807,7 @@
     },
     {
         "name": "npm-asset/milkdown--preset-commonmark",
-        "version": "7.22.3",
+        "version": "7.24.0",
         "license": [
             "MIT"
         ],
@@ -817,7 +817,7 @@
     },
     {
         "name": "npm-asset/milkdown--preset-gfm",
-        "version": "7.22.3",
+        "version": "7.24.0",
         "license": [
             "MIT"
         ],
@@ -827,7 +827,7 @@
     },
     {
         "name": "npm-asset/milkdown--prose",
-        "version": "7.22.3",
+        "version": "7.24.0",
         "license": [
             "MIT"
         ],
@@ -837,7 +837,7 @@
     },
     {
         "name": "npm-asset/milkdown--transformer",
-        "version": "7.22.3",
+        "version": "7.24.0",
         "license": [
             "MIT"
         ],
@@ -847,7 +847,7 @@
     },
     {
         "name": "npm-asset/milkdown--utils",
-        "version": "7.22.3",
+        "version": "7.24.0",
         "license": [
             "MIT"
         ],
@@ -880,7 +880,7 @@
     },
     {
         "name": "npm-asset/papaparse",
-        "version": "5.7.0",
+        "version": "5.7.1",
         "license": [
             "MIT"
         ],
@@ -903,7 +903,7 @@
     },
     {
         "name": "npm-asset/prosemirror-commands",
-        "version": "1.7.1",
+        "version": "1.7.2",
         "license": [
             "MIT"
         ],
@@ -914,7 +914,7 @@
     },
     {
         "name": "npm-asset/prosemirror-history",
-        "version": "1.5.0",
+        "version": "1.5.3",
         "license": [
             "MIT"
         ],
@@ -925,7 +925,7 @@
     },
     {
         "name": "npm-asset/prosemirror-inputrules",
-        "version": "1.5.1",
+        "version": "1.7.0",
         "license": [
             "MIT"
         ],
@@ -947,7 +947,7 @@
     },
     {
         "name": "npm-asset/prosemirror-model",
-        "version": "1.25.12",
+        "version": "1.25.13",
         "license": [
             "MIT"
         ],
@@ -958,18 +958,19 @@
     },
     {
         "name": "npm-asset/prosemirror-safari-ime-span",
-        "version": "1.0.2",
+        "version": "1.0.4",
         "license": [
             "MIT"
         ],
         "license_text": {
             "MIT": "MIT License\n\nCopyright (c) 2024 ocavue\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
         },
+        "description": "A ProseMirror plugin that works around a Safari IME bug that removes empty inline nodes",
         "homepage": "https://github.com/ocavue/prosemirror-safari-ime-span#readme"
     },
     {
         "name": "npm-asset/prosemirror-schema-list",
-        "version": "1.5.1",
+        "version": "1.6.1",
         "license": [
             "MIT"
         ],
@@ -1002,7 +1003,7 @@
     },
     {
         "name": "npm-asset/prosemirror-transform",
-        "version": "1.12.4",
+        "version": "1.12.8",
         "license": [
             "MIT"
         ],
@@ -1013,7 +1014,7 @@
     },
     {
         "name": "npm-asset/prosemirror-view",
-        "version": "1.42.8",
+        "version": "1.44.2",
         "license": [
             "MIT"
         ],
@@ -1137,18 +1138,18 @@
     },
     {
         "name": "npm-asset/stringify-entities",
-        "version": "4.0.4",
+        "version": "4.0.5",
         "license": [
             "MIT"
         ],
         "license_text": {
-            "MIT": "(The MIT License)\n\nCopyright (c) 2015 Titus Wormer <mailto:tituswormer@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n'Software'), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+            "MIT": "(The MIT License)\n\nCopyright (c) Titus Wormer <mailto:tituswormer@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n'Software'), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
         },
         "description": "Serialize (encode) HTML character references"
     },
     {
         "name": "npm-asset/style-mod",
-        "version": "4.1.4",
+        "version": "4.1.5",
         "license": [
             "MIT"
         ],
@@ -1272,7 +1273,7 @@
     },
     {
         "name": "npm-asset/vfile-message",
-        "version": "4.0.3",
+        "version": "4.0.4",
         "license": [
             "MIT"
         ],
