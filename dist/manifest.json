@@ -203,27 +203,27 @@
       "bytes": 4373
     },
     "markdown-github.css": {
-      "sha256": "86ad2209f15c10a4544bf0f0499147236aea6399ca6f0a168259781c31c16851",
-      "bytes": 3553
+      "sha256": "00edc6cb5c8d6a77e63d6a2f40c44230315f41bfa35b6fdd61fc406e430e4e32",
+      "bytes": 3464
     },
     "markian-viewer.css": {
-      "sha256": "8d5b731f2566ad166e4d9d5e2c909db8609c3122972e33e288306ada1053926c",
-      "bytes": 8789
+      "sha256": "145c1883e99799c6e4f7de298fa4b4ea913332fadeb06c343d75a71f3e93dd10",
+      "bytes": 9799
     },
     "markian-viewer.min.js": {
       "sha256": "72a43ee680949c5d2301d2a470c0fa9b6a4b237f749483e58c8de90412b7b24a",
       "bytes": 226563
     },
     "markian.css": {
-      "sha256": "6438934df2f63fd31047e87bceda73ca67e06b3acc3f0c314f46c7efe796f39b",
-      "bytes": 18217
+      "sha256": "0b36ead2a65efbaf5d4f32ee48892a6f1626f30d6bb6af62b4c9e49ac03f7466",
+      "bytes": 19309
     },
     "markian.min.js": {
       "sha256": "58d047025178d11183ba69498e29fa547794e3391c01369ba68771958cfd89a9",
       "bytes": 1059634
     },
     "sizes.json": {
-      "sha256": "69b06a3afa05039469fb12729f95870e99919728a51d55edc39be546316c6239",
+      "sha256": "093b7cde7e52c9ab457b7dda7adfe86dc2ab50ba90a1d0db1474762a2507a227",
       "bytes": 3349
     },
     "types/browser.d.ts": {

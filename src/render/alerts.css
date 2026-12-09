@@ -1,11 +1,15 @@
-/* Shared alert presentation, independent of the host's prose stylesheet. */
+/* Shared quote presentation, independent of the host's prose stylesheet. */
 @scope ([data-markian], [data-markian-viewer]) {
-  .markian-document blockquote[data-alert-kind] { --markian-alert: #2672bd; margin-left: 0; padding-left: 18px; border-left: 3px solid var(--markian-alert); color: var(--markian-text, #262c2b); }
-  .markian-document blockquote[data-alert-kind]::before { content: attr(data-alert-title); display: block; margin-bottom: 6px; color: var(--markian-alert); font-weight: 600; }
-  .markian-document blockquote[data-alert-kind='tip'] { --markian-alert: #22834f; }
-  .markian-document blockquote[data-alert-kind='important'] { --markian-alert: #a64a94; }
-  .markian-document blockquote[data-alert-kind='warning'] { --markian-alert: #996c00; }
-  .markian-document blockquote[data-alert-kind='caution'] { --markian-alert: #c33f45; }
+  .markian-document blockquote { --markian-alert: var(--markian-muted, #59645f); margin-left: 0; padding: 4px 12px; min-height: calc(1lh + 8px); border: 0; background: color-mix(in srgb, var(--markian-alert) 10%, transparent); }
+  /* Filled MDI quote symbols stay legible at prose size without image assets. */
+  .markian-document blockquote[data-alert-kind] { --markian-alert: #2672bd; --markian-alert-icon: path('M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z'); position: relative; padding-left: 42px; color: var(--markian-text, #262c2b); }
+  .markian-document blockquote[data-alert-kind]::before { content: "" / attr(data-alert-title); position: absolute; left: 9px; top: calc(4px + (1lh - 24px) / 2); width: 24px; height: 24px; transform: scale(.75); color: var(--markian-alert); background: currentColor; clip-path: var(--markian-alert-icon); pointer-events: none; }
+  .markian-document blockquote > :first-child { margin-top: 0; }
+  .markian-document blockquote > :last-child { margin-bottom: 0; }
+  .markian-document blockquote[data-alert-kind='tip'] { --markian-alert: #22834f; --markian-alert-icon: path('M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9V21Z'); }
+  .markian-document blockquote[data-alert-kind='important'] { --markian-alert: #a64a94; --markian-alert-icon: path('M13 11H11V5H13M13 15H11V13H13M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z'); }
+  .markian-document blockquote[data-alert-kind='warning'] { --markian-alert: #996c00; --markian-alert-icon: path('M13 14H11V9H13M13 18H11V16H13M1 21H23L12 2L1 21Z'); }
+  .markian-document blockquote[data-alert-kind='caution'] { --markian-alert: #c33f45; --markian-alert-icon: path('M13 13H11V7H13M11 15H13V17H11M15.73 3H8.27L3 8.27V15.73L8.27 21H15.73L21 15.73V8.27L15.73 3Z'); }
   :scope[data-theme='dark'] .markian-document blockquote[data-alert-kind='note'] { --markian-alert: #7cb8f5; }
   :scope[data-theme='dark'] .markian-document blockquote[data-alert-kind='tip'] { --markian-alert: #75d6a0; }
   :scope[data-theme='dark'] .markian-document blockquote[data-alert-kind='important'] { --markian-alert: #e49dd6; }

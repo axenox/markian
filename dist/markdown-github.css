@@ -14,7 +14,7 @@
 .markian-document a { color: var(--markian-accent, #227761); text-decoration: underline; }
 .markian-document pre { padding: 14px; background: var(--markian-code, #f1f3f4); border-radius: 4px; overflow: auto; white-space: pre; }
 .markian-document code { font-family: var(--markian-mono, Consolas, monospace); background: var(--markian-code, #f1f3f4); font-size: 13px; }
-.markian-document blockquote { margin-left: 0; padding-left: 18px; border-left: 3px solid var(--markian-line, #dce3df); color: var(--markian-muted, #59645f); }
+.markian-document blockquote { color: var(--markian-muted, #59645f); }
 .markian-document img { max-width: 100%; height: auto; }
 .markian-document table { border-collapse: collapse; display: block; max-width: 100%; overflow: auto; }
 .markian-document th, .markian-document td { min-width: 72px; padding: 4px 8px; line-height: 1.5; border: 1px solid var(--markian-line, #dce3df); }

@@ -4119,7 +4119,7 @@ test('toolbar alert quotes enforce a line break and survive a source round trip'
   expect((await page.evaluate(() => editor.get())).trim()).toBe('Read **carefully**');
 });
 
-test('alert styling survives replacement content styles in editor and viewer', async ({ page }, testInfo) => {
+test('quote backgrounds and alert icons survive replacement content styles in editor and viewer', async ({ page }, testInfo) => {
   await page.route('**/alert-content.css', route => route.fulfill({
     contentType: 'text/css',
     body: '.markdown-body blockquote { border-left: 4px solid #ddd; color: #777; } .markdown-body p { font-size: 17px; }',
@@ -4127,12 +4127,20 @@ test('alert styling survives replacement content styles in editor and viewer', a
   await page.goto('/Examples/viewer.html');
   await page.evaluate(() => comparisonReady);
   const kinds = ['note', 'tip', 'important', 'warning', 'caution'];
-  for (const markdownCssUrls of [[], ['/alert-content.css']]) {
+  const background = quote => quote.evaluate(element => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext('2d');
+    context.fillStyle = getComputedStyle(element).backgroundColor;
+    context.fillRect(0, 0, 1, 1);
+    return Array.from(context.getImageData(0, 0, 1, 1).data);
+  });
+  for (const markdownCssUrls of [undefined, [], ['/alert-content.css']]) {
     await page.evaluate(async markdownCssUrls => {
       editor.destroy();
       viewer.destroy();
       const options = {
-        markdown: ['NOTE', 'TIP', 'IMPORTANT', 'WARNING', 'CAUTION'].map(kind => `> [!${kind}]\n> Body`).join('\n\n'),
+        markdown: '> Ordinary quote\n\n' + ['NOTE', 'TIP', 'IMPORTANT', 'WARNING', 'CAUTION'].map(kind => `> [!${kind}]\n> Body`).join('\n\n'),
         markdownCssUrls,
         markdownCssClasses: ['markdown-body'],
         sidebarVisible: false,
@@ -4142,6 +4150,7 @@ test('alert styling survives replacement content styles in editor and viewer', a
       await Promise.all([editor.ready, viewer.ready]);
     }, markdownCssUrls);
     for (const theme of ['light', 'dark']) {
+      await page.setViewportSize({ width: theme === 'light' ? 1440 : 390, height: 1000 });
       await page.evaluate(theme => { editor.setTheme(theme); viewer.setTheme(theme); }, theme);
       const colors = theme === 'light'
         ? ['rgb(38, 114, 189)', 'rgb(34, 131, 79)', 'rgb(166, 74, 148)', 'rgb(153, 108, 0)', 'rgb(195, 63, 69)']
@@ -4149,22 +4158,94 @@ test('alert styling survives replacement content styles in editor and viewer', a
       for (const mode of ['visual', 'preview']) {
         await page.evaluate(mode => editor.execute(mode), mode);
         for (const root of [page.locator('[data-markian]'), page.locator('#viewer')]) {
+          const ordinary = root.locator('blockquote:not([data-alert-kind]):visible');
+          await expect(ordinary).toHaveCSS('border-left-width', '0px');
+          const neutral = await background(ordinary);
+          expect(neutral[3]).toBe(26);
+          expect(Math.max(...neutral.slice(0, 3)) - Math.min(...neutral.slice(0, 3))).toBeLessThan(25);
+          expect(await ordinary.evaluate(element => getComputedStyle(element, '::before').content)).toBe('none');
+          const icons = new Set();
           for (const [index, kind] of kinds.entries()) {
             const quote = root.locator(`blockquote[data-alert-kind="${kind}"]:visible`);
-            await expect(quote).toHaveCSS('border-left-color', colors[index]);
-            await expect(quote).toHaveCSS('border-left-style', 'solid');
-            await expect(quote).toHaveCSS('border-left-width', '3px');
-            expect(await quote.evaluate(element => getComputedStyle(element, '::before').content)).toBe(`"${kind[0].toUpperCase() + kind.slice(1)}"`);
+            await expect(quote).toHaveCSS('border-left-width', '0px');
+            const tint = await background(quote);
+            expect(tint[3]).toBe(26);
+            for (const [channel, value] of colors[index].match(/\d+/g).map(Number).entries()) expect(Math.abs(tint[channel] - value)).toBeLessThanOrEqual(5);
+            const layout = await quote.evaluate(element => {
+              const icon = getComputedStyle(element, '::before');
+              const bounds = element.getBoundingClientRect();
+              const paragraph = element.querySelector('p');
+              const body = paragraph.getBoundingClientRect();
+              return {
+                content: icon.content, path: icon.clipPath, color: icon.backgroundColor,
+                position: icon.position, iconRight: bounds.left + element.clientLeft + parseFloat(icon.left) + parseFloat(icon.width),
+                bodyLeft: body.left, bodyTop: body.top, quoteTop: bounds.top,
+                height: bounds.height, bodyHeight: body.height, lineHeight: parseFloat(getComputedStyle(paragraph).lineHeight),
+              };
+            });
+            expect(layout.content).toBe(`"" / "${kind[0].toUpperCase() + kind.slice(1)}"`);
+            expect(layout.position).toBe('absolute');
+            expect(layout.path).toMatch(/^path\(/);
+            icons.add(layout.path);
+            expect(layout.color).toBe(colors[index]);
+            expect(layout.iconRight).toBeLessThan(layout.bodyLeft);
+            expect(layout.bodyTop - layout.quoteTop).toBeCloseTo(4, 0);
+            expect(layout.height).toBeLessThanOrEqual(layout.bodyHeight + 9);
+            if (markdownCssUrls === undefined) expect(layout.height).toBeLessThanOrEqual(layout.lineHeight + 9);
             await expect(quote).toHaveText('Body', { useInnerText: true });
           }
+          expect(icons.size).toBe(5);
           const document = root.locator('.markian-document:visible');
           expect(await document.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
-          if (markdownCssUrls.length) await expect(document.locator('p').first()).toHaveCSS('font-size', '17px');
+          if (markdownCssUrls?.length) await expect(document.locator('p').first()).toHaveCSS('font-size', '17px');
         }
       }
     }
   }
   await page.screenshot({ path: testInfo.outputPath('custom-content-alerts.png') });
+});
+
+test('compact alert bodies wrap in their own column and remain editable', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 1000 });
+  const markdown = '> [!TIP]\n> A longer tip with **formatted text** that wraps across several lines in a narrow editor without overlapping its icon.\n>\n> Another paragraph.';
+  await page.goto('/Examples/viewer.html');
+  await page.evaluate(() => comparisonReady);
+  await page.evaluate(async markdown => {
+    editor.setTheme('dark');
+    viewer.setTheme('dark');
+    editor.set(markdown);
+    await viewer.set(markdown);
+  }, markdown);
+  for (const mode of ['visual', 'preview']) {
+    await page.evaluate(mode => editor.execute(mode), mode);
+    for (const root of [page.locator('[data-markian]'), page.locator('#viewer')]) {
+      const quote = root.locator('blockquote:visible');
+      const layout = await quote.evaluate(element => {
+        const [first, second] = element.querySelectorAll('p');
+        const firstBounds = first.getBoundingClientRect();
+        const secondBounds = second.getBoundingClientRect();
+        return {
+          lines: firstBounds.height / parseFloat(getComputedStyle(first).lineHeight),
+          firstLeft: firstBounds.left, secondLeft: secondBounds.left,
+          firstBottom: firstBounds.bottom, secondTop: secondBounds.top,
+          overflows: element.scrollWidth > element.clientWidth,
+        };
+      });
+      expect(layout.lines).toBeGreaterThan(1);
+      expect(layout.firstLeft).toBe(layout.secondLeft);
+      expect(layout.secondTop).toBeGreaterThan(layout.firstBottom);
+      expect(layout.overflows).toBe(false);
+    }
+  }
+  await page.evaluate(() => editor.execute('visual'));
+  expect(await page.evaluate(() => editor.get())).toBe(markdown);
+  const body = page.locator('[data-markian] .ProseMirror blockquote p').first();
+  await body.click();
+  await page.keyboard.press('End');
+  await page.keyboard.type(' Added.');
+  await expect(page.locator('[data-markian] .ProseMirror')).toBeFocused();
+  expect(await page.evaluate(() => editor.get())).toContain('Added.');
+  await page.screenshot({ path: testInfo.outputPath('wrapped-alert.png') });
 });
 
 test('empty toolbar alerts retain portable markers and accept body text', async ({ page }) => {
@@ -4181,7 +4262,7 @@ test('empty toolbar alerts retain portable markers and accept body text', async 
     await expect(alert).toHaveAttribute('data-alert-kind', kind.toLowerCase());
     await expect(alert).toContainText('Body');
     expect(await alert.innerText()).not.toContain(`[!${kind}]`);
-    await expect(alert).toHaveCSS('border-left-color', {
+    expect(await alert.evaluate(element => getComputedStyle(element, '::before').backgroundColor)).toBe({
       NOTE: 'rgb(38, 114, 189)', TIP: 'rgb(34, 131, 79)', IMPORTANT: 'rgb(166, 74, 148)',
       WARNING: 'rgb(153, 108, 0)', CAUTION: 'rgb(195, 63, 69)',
     }[kind]);
